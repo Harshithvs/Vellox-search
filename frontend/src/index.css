@@ -583,3 +583,106 @@
   animation: monkey-shake 0.45s ease-in-out;
 }
 
+/* SaaS Opener Looped Landing Page Animations */
+@keyframes saas-orb-drift-1 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(45px, 30px) scale(1.08); }
+}
+
+@keyframes saas-orb-drift-2 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-40px, 35px) scale(1.1); }
+}
+
+@keyframes saas-orb-drift-3 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(30px, -35px) scale(1.06); }
+}
+
+@keyframes saas-card-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes saas-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.saas-orb-1 {
+  animation: saas-orb-drift-1 12s ease-in-out infinite;
+}
+
+.saas-orb-2 {
+  animation: saas-orb-drift-2 15s ease-in-out infinite;
+}
+
+.saas-orb-3 {
+  animation: saas-orb-drift-3 18s ease-in-out infinite;
+}
+
+.saas-float-card {
+  animation: saas-card-float 6s ease-in-out infinite;
+}
+
+.saas-gradient-text {
+  background-size: 200% 200%;
+  animation: saas-gradient-shift 5s ease infinite;
+}
+
+/* Phone Inner Motion Reel Animations (YouMotion SaaS Opener Looped style) */
+@keyframes saas-reel-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes saas-scan-sweep {
+  0%, 100% { top: 8%; opacity: 0.35; }
+  50% { top: 84%; opacity: 0.95; }
+}
+
+@keyframes saas-wave-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes saas-pill-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.saas-reel-enter {
+  animation: saas-reel-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.saas-scan-line {
+  animation: saas-scan-sweep 2.2s ease-in-out infinite;
+}
+
+.saas-wave-bar {
+  transform-origin: center;
+  animation: saas-wave-bar 0.9s ease-in-out infinite;
+}
+
+.saas-pill-bob-1 {
+  animation: saas-pill-bob 3.6s ease-in-out infinite;
+}
+
+.saas-pill-bob-2 {
+  animation: saas-pill-bob 4.2s ease-in-out 0.6s infinite;
+}
+
+.saas-pill-bob-3 {
+  animation: saas-pill-bob 3.9s ease-in-out 1.2s infinite;
+}
+
+.saas-pill-bob-4 {
+  animation: saas-pill-bob 4.5s ease-in-out 1.8s infinite;
+}
+

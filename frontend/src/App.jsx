@@ -10,10 +10,12 @@ import KidsPortal from './components/KidsPortal';
 import ParentalControlModal from './components/ParentalControlModal';
 import UserProfileGate from './components/UserProfileGate';
 import OfflineGameModal from './components/OfflineGameModal';
+import LandingPage from './components/LandingPage';
 import { Youtube, Linkedin, Instagram, Monster, Foundit } from './components/PlatformIcons';
 import { Sparkles } from 'lucide-react';
 
 export default function App() {
+  const [showLanding, setShowLanding] = useState(true);
   const [isDark, setIsDark] = useState(true);
   const [interactiveParticles, setInteractiveParticles] = useState(true);
   const [logoTransform, setLogoTransform] = useState('');
@@ -386,6 +388,21 @@ export default function App() {
     }
     handleResetHome();
   };
+
+  // Show SaaS Opener Looped Landing Page first without disturbing any app modules
+  if (showLanding) {
+    return (
+      <div className="relative min-h-screen">
+        <OfflineGameModal
+          isOpen={showOfflineGame}
+          onClose={() => setShowOfflineGame(false)}
+          isOnline={isOnline}
+          onBackToSearch={() => setShowOfflineGame(false)}
+        />
+        <LandingPage onLaunchApp={() => setShowLanding(false)} />
+      </div>
+    );
+  }
 
   // If no profile selected, display Chrome-style UserProfileGate (Search bar appears only AFTER profile selection)
   if (!activeUser) {
