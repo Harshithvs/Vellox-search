@@ -311,15 +311,8 @@ export default function LandingPage({ onLaunchApp }) {
                           <circle cx="105" cy="130" r="2" fill="#38bdf8" opacity="0.6" />
                         </svg>
 
-                        {/* Subtle HUD Telemetry Stamp */}
-                        <div className="relative z-10 px-7 pt-5 flex items-center justify-end">
-                          <span className="text-[10px] font-mono text-cyan-300/75 tracking-wider">
-                            LAT: 0.12ms
-                          </span>
-                        </div>
-
                         {/* velloX Symbol + velloX Name */}
-                        <div className="relative z-10 px-7 pt-2 flex items-center gap-3.5">
+                        <div className="relative z-10 p-7 flex items-center gap-3.5">
                           <img
                             src="/vellox-logo.png"
                             alt="velloX"
@@ -328,14 +321,6 @@ export default function LandingPage({ onLaunchApp }) {
                           <span className="font-display text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_12px_rgba(34,211,238,0.35)]">
                             velloX
                           </span>
-                        </div>
-
-                        {/* Subtle bottom tagline inside the cyber card */}
-                        <div className="relative z-10 px-7 mt-32">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/50 border border-cyan-400/35 backdrop-blur-md text-[10px] font-mono uppercase tracking-widest text-cyan-200">
-                            <Sparkles className="w-3 h-3 text-cyan-400" />
-                            <span>AI Search &amp; Intelligence</span>
-                          </div>
                         </div>
                       </div>
                     </div>
