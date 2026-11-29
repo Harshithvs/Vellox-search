@@ -11,8 +11,6 @@ import {
   Lock,
   Gamepad2,
   Play,
-  Pause,
-  Gauge,
   Terminal,
   ExternalLink,
   PieChart,
@@ -23,29 +21,16 @@ import {
 
 export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [playbackRate, setPlaybackRate] = useState(1);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
-  const handleTogglePlay = () => {
+  // Loop cleanly before the end-of-video YouMotion outro & crown logo (~15.4s of 19.69s)
+  const handleVideoTimeUpdate = () => {
     const vid = videoRef.current;
     if (!vid) return;
-    if (vid.paused) {
-      vid.play();
-      setIsPlaying(true);
-    } else {
-      vid.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const handleCycleSpeed = (e) => {
-    e.stopPropagation();
-    const speeds = [1, 1.5, 2];
-    const nextSpeed = speeds[(speeds.indexOf(playbackRate) + 1) % speeds.length];
-    setPlaybackRate(nextSpeed);
-    if (videoRef.current) {
-      videoRef.current.playbackRate = nextSpeed;
+    const cutoff = vid.duration && vid.duration > 5 ? Math.min(15.2, vid.duration - 4.2) : 15.2;
+    if (vid.currentTime >= cutoff) {
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
     }
   };
 
@@ -250,11 +235,8 @@ export default function LandingPage({ onLaunchApp }) {
                 className="relative rounded-[3.4rem] p-[6px] bg-gradient-to-br from-[#8c857b] via-[#3a3733] to-[#6e685f] shadow-[0_35px_85px_rgba(0,0,0,0.92),0_0_65px_rgba(245,158,11,0.16)]"
               >
                 {/* Full-Bleed Edge-to-Edge OLED Screen */}
-                <div
-                  onClick={handleTogglePlay}
-                  className="relative rounded-[3.1rem] bg-black ring-1 ring-black min-h-[640px] flex flex-col justify-between overflow-hidden cursor-pointer group"
-                >
-                  {/* Full-Screen Stretched Animation Video Filling Entire iPhone */}
+                <div className="relative rounded-[3.1rem] bg-black ring-1 ring-black min-h-[640px] flex flex-col justify-between overflow-hidden group">
+                  {/* Full-Screen Stretched Animation Video Filling Entire iPhone (Outro Trimmed) */}
                   <video
                     ref={videoRef}
                     src="/saas-loop.mp4"
@@ -262,6 +244,7 @@ export default function LandingPage({ onLaunchApp }) {
                     loop
                     muted
                     playsInline
+                    onTimeUpdate={handleVideoTimeUpdate}
                     className="absolute inset-0 w-full h-full object-cover z-0"
                   />
 
@@ -299,24 +282,15 @@ export default function LandingPage({ onLaunchApp }) {
 
                     <div className="flex items-center justify-between gap-2 px-1">
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-md">
-                        <span
-                          className={`w-2 h-2 rounded-full ${
-                            isPlaying
-                              ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]'
-                              : 'bg-amber-400'
-                          }`}
-                        />
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
                         <span className="text-[10px] font-bold tracking-wider uppercase text-slate-100">
-                          {isPlaying ? 'Live Motion Loop' : 'Paused'}
+                          Live Motion Loop
                         </span>
                       </div>
 
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onLaunchApp();
-                        }}
+                        onClick={onLaunchApp}
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(245,158,11,0.5)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
                       >
                         <span>Enter App</span>
@@ -325,51 +299,16 @@ export default function LandingPage({ onLaunchApp }) {
                     </div>
                   </div>
 
-                  {/* Center Paused Indicator (Only visible when user pauses) */}
-                  {!isPlaying && (
-                    <div className="relative z-20 mx-auto my-auto w-14 h-14 rounded-full bg-black/65 border border-white/25 backdrop-blur-xl flex items-center justify-center shadow-2xl">
-                      <Play className="w-6 h-6 text-white fill-white ml-0.5" />
-                    </div>
-                  )}
-
-                  {/* Bottom Interactive Glass Control Dock + iOS Home Indicator */}
-                  <div className="relative z-20 px-4 pb-3.5">
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="rounded-2xl bg-black/60 border border-white/15 backdrop-blur-xl p-2.5 flex items-center justify-between gap-2 shadow-2xl"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={handleTogglePlay}
-                          className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
-                          title={isPlaying ? 'Pause animation' : 'Play animation'}
-                        >
-                          {isPlaying ? (
-                            <Pause className="w-3.5 h-3.5" />
-                          ) : (
-                            <Play className="w-3.5 h-3.5 ml-0.5" />
-                          )}
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={handleCycleSpeed}
-                          className="px-2.5 h-8 rounded-xl bg-white/10 hover:bg-white/20 inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber-300 transition-colors cursor-pointer"
-                          title="Change playback speed"
-                        >
-                          <Gauge className="w-3 h-3" />
-                          <span>{playbackRate}x</span>
-                        </button>
-                      </div>
-
+                  {/* Bottom Expanded Full-Width Open velloX Button + iOS Home Indicator */}
+                  <div className="relative z-20 px-4 pb-3.5 mt-auto">
+                    <div className="rounded-2xl bg-black/60 border border-white/15 backdrop-blur-xl p-2 shadow-2xl">
                       <button
                         type="button"
                         onClick={onLaunchApp}
-                        className="flex-1 h-8 px-3 rounded-xl bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 hover:brightness-110 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-500/30 transition-all cursor-pointer"
+                        className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 hover:brightness-110 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/35 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
                       >
                         <span>Open velloX</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
 
