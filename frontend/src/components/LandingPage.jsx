@@ -12,7 +12,6 @@ import {
   Gamepad2,
   Play,
   Terminal,
-  ExternalLink,
   PieChart,
   AudioLines,
   Wifi,
@@ -137,14 +136,6 @@ export default function LandingPage({ onLaunchApp }) {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Kinetic SaaS Copy */}
           <div className="lg:col-span-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-cyan-300 mb-6 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
-              </span>
-              O(L) Prefix Trie • Asyncio Federated Engine • Kids Shield
-            </div>
-
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5">
               Search Smarter.{' '}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent saas-gradient-text">
@@ -356,24 +347,6 @@ export default function LandingPage({ onLaunchApp }) {
                         <Wifi className="w-3.5 h-3.5" />
                         <BatteryCharging className="w-4 h-4 text-emerald-400" />
                       </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-2 px-1">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-md">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-                        <span className="text-[10px] font-bold tracking-wider uppercase text-slate-100">
-                          Live Motion Loop
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={onLaunchApp}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(245,158,11,0.5)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                      >
-                        <span>Enter App</span>
-                        <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
-                      </button>
                     </div>
                   </div>
 
