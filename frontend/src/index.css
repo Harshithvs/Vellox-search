@@ -686,3 +686,27 @@
   animation: saas-pill-bob 4.5s ease-in-out 1.8s infinite;
 }
 
+/* Custom velloX Glowing Card Opener (Replaces YouMotion + Crown Intro) */
+@keyframes saas-vellox-card-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(110px) scale(0.94);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+}
+
+.saas-vellox-card-rise {
+  animation: saas-vellox-card-rise 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+

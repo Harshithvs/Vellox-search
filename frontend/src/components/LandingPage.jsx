@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Sparkles,
   Zap,
@@ -21,16 +21,34 @@ import {
 
 export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
+  const [showVelloxIntro, setShowVelloxIntro] = useState(true);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
-  // Loop cleanly before the end-of-video YouMotion outro & crown logo (~15.4s of 19.69s)
+  // Seamless loop:
+  // 1) 0s - 3.6s: Custom glowing velloX symbol & name card (replaces YouMotion + crown)
+  // 2) 3.6s+: Real video from 4.05s to 16.15s (before youmotion.com outro), then back to velloX card
+  useEffect(() => {
+    if (!showVelloxIntro) {
+      const vid = videoRef.current;
+      if (vid) {
+        vid.currentTime = 4.05;
+        vid.play().catch(() => {});
+      }
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setShowVelloxIntro(false);
+    }, 3600);
+    return () => clearTimeout(timer);
+  }, [showVelloxIntro]);
+
   const handleVideoTimeUpdate = () => {
     const vid = videoRef.current;
-    if (!vid) return;
-    const cutoff = vid.duration && vid.duration > 5 ? Math.min(15.2, vid.duration - 4.2) : 15.2;
-    if (vid.currentTime >= cutoff) {
-      vid.currentTime = 0;
-      vid.play().catch(() => {});
+    if (!vid || showVelloxIntro) return;
+    if (vid.currentTime >= 16.15) {
+      vid.pause();
+      setShowVelloxIntro(true);
     }
   };
 
@@ -236,17 +254,60 @@ export default function LandingPage({ onLaunchApp }) {
               >
                 {/* Full-Bleed Edge-to-Edge OLED Screen */}
                 <div className="relative rounded-[3.1rem] bg-black ring-1 ring-black min-h-[640px] flex flex-col justify-between overflow-hidden group">
-                  {/* Full-Screen Stretched Animation Video Filling Entire iPhone (Outro Trimmed) */}
+                  {/* Full-Screen Stretched Animation Video (4.05s -> 16.15s, YouMotion frames completely skipped) */}
                   <video
                     ref={videoRef}
                     src="/saas-loop.mp4"
-                    autoPlay
-                    loop
                     muted
                     playsInline
+                    preload="auto"
                     onTimeUpdate={handleVideoTimeUpdate}
-                    className="absolute inset-0 w-full h-full object-cover z-0"
+                    className={`absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-500 ${
+                      showVelloxIntro ? 'opacity-0' : 'opacity-100'
+                    }`}
                   />
+
+                  {/* Custom velloX Glowing Card Opener (Same amber-magenta glow effect, velloX symbol + name) */}
+                  {showVelloxIntro && (
+                    <div className="absolute inset-0 z-0 bg-black flex items-end justify-center px-5 pb-20 overflow-hidden">
+                      {/* Ambient top-right subtle cyan/magenta light streak */}
+                      <div className="pointer-events-none absolute top-16 -right-10 w-56 h-56 rounded-full bg-purple-600/20 blur-3xl" />
+
+                      {/* Glowing Amber -> Magenta -> Dark Card Rising Smoothly */}
+                      <div className="saas-vellox-card-rise relative w-full h-[380px] rounded-tl-[2.2rem] rounded-tr-2xl rounded-b-3xl overflow-hidden border-t-2 border-l-2 border-amber-200/80 shadow-[0_0_70px_rgba(245,158,11,0.45),0_0_120px_rgba(217,70,239,0.25)]">
+                        {/* Exact Warm Amber -> Orange -> Magenta -> Deep Purple -> Black Gradient */}
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              'radial-gradient(circle at 12% 18%, #fef08a 0%, #f59e0b 20%, #ea580c 42%, #a21caf 68%, #090514 95%)',
+                          }}
+                        />
+                        {/* Soft right-side dark fade */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-black/85" />
+
+                        {/* velloX Symbol + velloX Name */}
+                        <div className="relative z-10 p-7 flex items-center gap-3.5">
+                          <img
+                            src="/vellox-logo.png"
+                            alt="velloX"
+                            className="w-11 h-11 rounded-xl object-cover shadow-[0_0_20px_rgba(255,255,255,0.4)] ring-1 ring-white/40"
+                          />
+                          <span className="font-display text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                            velloX
+                          </span>
+                        </div>
+
+                        {/* Subtle bottom tagline inside the glowing card */}
+                        <div className="relative z-10 px-7 mt-36">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/20 backdrop-blur-md text-[10px] font-mono uppercase tracking-widest text-amber-100">
+                            <Sparkles className="w-3 h-3 text-amber-300" />
+                            <span>AI Search &amp; Intelligence</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Interactive Specular Glass Reflection Following Cursor */}
                   <div
