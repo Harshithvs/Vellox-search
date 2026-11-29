@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Sparkles,
   Zap,
@@ -11,6 +11,8 @@ import {
   Lock,
   Gamepad2,
   Play,
+  Pause,
+  Gauge,
   Terminal,
   ExternalLink,
   PieChart,
@@ -20,6 +22,48 @@ import {
 } from 'lucide-react';
 
 export default function LandingPage({ onLaunchApp }) {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [playbackRate, setPlaybackRate] = useState(1);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+
+  const handleTogglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play();
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleCycleSpeed = (e) => {
+    e.stopPropagation();
+    const speeds = [1, 1.5, 2];
+    const nextSpeed = speeds[(speeds.indexOf(playbackRate) + 1) % speeds.length];
+    setPlaybackRate(nextSpeed);
+    if (videoRef.current) {
+      videoRef.current.playbackRate = nextSpeed;
+    }
+  };
+
+  const handlePhoneMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 10,
+      ry: (px - 0.5) * 12,
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+    });
+  };
+
+  const handlePhoneMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  };
 
   return (
     <div className="min-h-screen bg-[#040612] text-slate-100 relative overflow-hidden selection:bg-indigo-500 selection:text-white">
@@ -195,99 +239,144 @@ export default function LandingPage({ onLaunchApp }) {
               {/* iPhone 17 Pro Max Right Side Power Button */}
               <div className="hidden sm:block absolute -right-[3px] top-48 w-[3px] h-20 rounded-r-sm bg-gradient-to-b from-stone-400 to-stone-600" />
 
-              {/* Brushed Titanium Outer Chassis */}
-              <div className="relative rounded-[3.4rem] p-[6px] bg-gradient-to-br from-[#8c857b] via-[#3a3733] to-[#6e685f] shadow-[0_35px_85px_rgba(0,0,0,0.92),0_0_55px_rgba(245,158,11,0.12)]">
-                {/* Ultra-Thin Black Inner Bezel & OLED Screen */}
-                <div className="relative rounded-[3.1rem] bg-[#040408] ring-1 ring-black px-4 pt-3.5 pb-4 overflow-hidden">
-                  {/* Subtle OLED Glass Diagonal Sheen */}
-                  <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/[0.025] blur-2xl" />
+              {/* Brushed Titanium Outer Chassis with Interactive 3D Tilt */}
+              <div
+                onMouseMove={handlePhoneMouseMove}
+                onMouseLeave={handlePhoneMouseLeave}
+                style={{
+                  transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  transition: tilt.rx === 0 && tilt.ry === 0 ? 'transform 0.5s ease-out' : 'transform 0.1s ease-out',
+                }}
+                className="relative rounded-[3.4rem] p-[6px] bg-gradient-to-br from-[#8c857b] via-[#3a3733] to-[#6e685f] shadow-[0_35px_85px_rgba(0,0,0,0.92),0_0_65px_rgba(245,158,11,0.16)]"
+              >
+                {/* Full-Bleed Edge-to-Edge OLED Screen */}
+                <div
+                  onClick={handleTogglePlay}
+                  className="relative rounded-[3.1rem] bg-black ring-1 ring-black min-h-[640px] flex flex-col justify-between overflow-hidden cursor-pointer group"
+                >
+                  {/* Full-Screen Stretched Animation Video Filling Entire iPhone */}
+                  <video
+                    ref={videoRef}
+                    src="/saas-loop.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="absolute inset-0 w-full h-full object-cover z-0"
+                  />
 
-                  {/* iOS Status Bar + Dynamic Island */}
-                  <div className="flex items-center justify-between px-2 mb-4 relative z-10">
-                    <span className="text-xs font-semibold tracking-tight text-white/90">
-                      9:41
-                    </span>
+                  {/* Interactive Specular Glass Reflection Following Cursor */}
+                  <div
+                    className="pointer-events-none absolute inset-0 z-10 opacity-40 transition-opacity duration-300"
+                    style={{
+                      background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.14), transparent 55%)`,
+                    }}
+                  />
 
-                    {/* Dynamic Island Pill */}
-                    <div className="w-[106px] h-[25px] rounded-full bg-black border border-white/10 flex items-center justify-end px-2.5 shadow-inner">
-                      <span className="w-3 h-3 rounded-full bg-[#0f172a] ring-1 ring-indigo-400/30 flex items-center justify-center">
-                        <span className="w-1 h-1 rounded-full bg-indigo-400/70" />
+                  {/* Top & Bottom Gradient Scrims for Razor-Sharp Overlay Readability */}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/85 via-black/40 to-transparent z-10" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-10" />
+
+                  {/* Top Overlay: iOS Status Bar + Dynamic Island + App Bar */}
+                  <div className="relative z-20 px-4 pt-3.5">
+                    <div className="flex items-center justify-between px-2 mb-4">
+                      <span className="text-xs font-semibold tracking-tight text-white/95 drop-shadow">
+                        9:41
                       </span>
-                    </div>
 
-                    <div className="flex items-center gap-1.5 text-white/90">
-                      <Wifi className="w-3.5 h-3.5" />
-                      <BatteryCharging className="w-4 h-4 text-emerald-400" />
-                    </div>
-                  </div>
+                      {/* Dynamic Island Pill */}
+                      <div className="w-[106px] h-[25px] rounded-full bg-black border border-white/15 flex items-center justify-end px-2.5 shadow-inner">
+                        <span className="w-3 h-3 rounded-full bg-[#0f172a] ring-1 ring-indigo-400/40 flex items-center justify-center">
+                          <span className="w-1 h-1 rounded-full bg-indigo-400/80" />
+                        </span>
+                      </div>
 
-                  {/* Top App Bar: LIVE MOTION LOOP + Enter App */}
-                  <div className="flex items-center justify-between gap-2 mb-4 px-1">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-                      <span className="text-[10px] font-bold tracking-wider uppercase text-slate-200">
-                        Live Motion Loop
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={onLaunchApp}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                    >
-                      <span>Enter App</span>
-                      <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
-                    </button>
-                  </div>
-
-                  {/* Looped Animation Video Inside iPhone 17 Pro Max OLED */}
-                  <div className="min-h-[500px] flex flex-col justify-between py-2">
-                    {/* Top Brand Strip */}
-                    <div className="flex items-center justify-center gap-2.5 pt-2">
-                      <img
-                        src="/vellox-logo.png"
-                        alt="velloX"
-                        className="w-8 h-8 rounded-full object-cover ring-1 ring-white/20"
-                      />
-                      <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                        vellox<span className="text-amber-400">.live</span>
-                      </span>
-                    </div>
-
-                    {/* Centered Full-Frame 16:9 Animation Video */}
-                    <div className="relative my-auto py-3">
-                      <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-amber-500/20 via-purple-500/20 to-cyan-500/20 blur-xl opacity-80 pointer-events-none" />
-                      <div className="relative rounded-2xl overflow-hidden bg-black border border-white/15 shadow-[0_0_35px_rgba(0,0,0,0.9)]">
-                        <video
-                          src="/saas-loop.mp4"
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          className="w-full h-auto block object-contain"
-                        />
+                      <div className="flex items-center gap-1.5 text-white/95 drop-shadow">
+                        <Wifi className="w-3.5 h-3.5" />
+                        <BatteryCharging className="w-4 h-4 text-emerald-400" />
                       </div>
                     </div>
 
-                    {/* Bottom Action Strip Inside iPhone */}
-                    <div className="px-1 pb-2 text-center">
-                      <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-3">
-                        AI Search &amp; Content Intelligence
-                      </p>
+                    <div className="flex items-center justify-between gap-2 px-1">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-md">
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            isPlaying
+                              ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]'
+                              : 'bg-amber-400'
+                          }`}
+                        />
+                        <span className="text-[10px] font-bold tracking-wider uppercase text-slate-100">
+                          {isPlaying ? 'Live Motion Loop' : 'Paused'}
+                        </span>
+                      </div>
+
                       <button
                         type="button"
-                        onClick={onLaunchApp}
-                        className="w-full py-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-white inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onLaunchApp();
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(245,158,11,0.5)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
                       >
-                        <span>Open Live Search Workspace</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                        <span>Enter App</span>
+                        <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
                       </button>
                     </div>
                   </div>
 
-                  {/* iOS Home Indicator */}
-                  <div className="mt-3 flex justify-center">
-                    <div className="w-32 h-1 rounded-full bg-white/30" />
+                  {/* Center Paused Indicator (Only visible when user pauses) */}
+                  {!isPlaying && (
+                    <div className="relative z-20 mx-auto my-auto w-14 h-14 rounded-full bg-black/65 border border-white/25 backdrop-blur-xl flex items-center justify-center shadow-2xl">
+                      <Play className="w-6 h-6 text-white fill-white ml-0.5" />
+                    </div>
+                  )}
+
+                  {/* Bottom Interactive Glass Control Dock + iOS Home Indicator */}
+                  <div className="relative z-20 px-4 pb-3.5">
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-2xl bg-black/60 border border-white/15 backdrop-blur-xl p-2.5 flex items-center justify-between gap-2 shadow-2xl"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={handleTogglePlay}
+                          className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                          title={isPlaying ? 'Pause animation' : 'Play animation'}
+                        >
+                          {isPlaying ? (
+                            <Pause className="w-3.5 h-3.5" />
+                          ) : (
+                            <Play className="w-3.5 h-3.5 ml-0.5" />
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleCycleSpeed}
+                          className="px-2.5 h-8 rounded-xl bg-white/10 hover:bg-white/20 inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber-300 transition-colors cursor-pointer"
+                          title="Change playback speed"
+                        >
+                          <Gauge className="w-3 h-3" />
+                          <span>{playbackRate}x</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={onLaunchApp}
+                        className="flex-1 h-8 px-3 rounded-xl bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 hover:brightness-110 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-500/30 transition-all cursor-pointer"
+                      >
+                        <span>Open velloX</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    {/* iOS Home Indicator */}
+                    <div className="mt-3 flex justify-center">
+                      <div className="w-32 h-1 rounded-full bg-white/45" />
+                    </div>
                   </div>
                 </div>
               </div>
