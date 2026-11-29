@@ -253,17 +253,17 @@ export default function LandingPage({ onLaunchApp }) {
           </div>
 
           {/* Right Column: Apple iPhone 17 Pro Max SaaS Opener Looped UI */}
-          <div className="lg:col-span-6 relative flex items-center justify-center py-4">
+          <div className="lg:col-span-6 relative flex items-center justify-center py-6 sm:px-14">
             {/* Smooth Ambient Halo Behind iPhone */}
             <div className="absolute -inset-6 rounded-[4rem] bg-gradient-to-tr from-amber-500/20 via-purple-600/20 to-cyan-500/20 blur-3xl opacity-80 pointer-events-none" />
 
-            {/* Centered iPhone 17 Pro Max Chassis Wrapper */}
-            <div className="relative w-full max-w-[335px] mx-auto saas-float-card">
+            {/* Centered iPhone 17 Pro Max Chassis Wrapper (True Pro Max Proportions) */}
+            <div className="relative w-full max-w-[380px] sm:max-w-[400px] mx-auto saas-float-card">
               {/* Floating Edge Pill 1: Top-Left (Amber Glow) */}
               <button
                 type="button"
                 onClick={() => selectScene(1)}
-                className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -left-16 top-20 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-1 ${
+                className={`hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -left-24 top-24 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-1 ${
                   sceneIndex === 1
                     ? 'border-amber-400 shadow-amber-500/40 ring-2 ring-amber-400/25 scale-105'
                     : 'border-amber-400/60 shadow-amber-500/20'
@@ -277,7 +277,7 @@ export default function LandingPage({ onLaunchApp }) {
               <button
                 type="button"
                 onClick={() => selectScene(2)}
-                className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -right-16 top-36 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-2 ${
+                className={`hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -right-24 top-40 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-2 ${
                   sceneIndex === 2
                     ? 'border-purple-400 shadow-purple-500/40 ring-2 ring-purple-400/25 scale-105'
                     : 'border-purple-400/60 shadow-purple-500/20'
@@ -291,7 +291,7 @@ export default function LandingPage({ onLaunchApp }) {
               <button
                 type="button"
                 onClick={() => selectScene(3)}
-                className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -left-16 bottom-36 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-3 ${
+                className={`hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -left-24 bottom-40 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-3 ${
                   sceneIndex === 3
                     ? 'border-cyan-400 shadow-cyan-500/40 ring-2 ring-cyan-400/25 scale-105'
                     : 'border-cyan-400/60 shadow-cyan-500/20'
@@ -305,7 +305,7 @@ export default function LandingPage({ onLaunchApp }) {
               <button
                 type="button"
                 onClick={() => selectScene(4)}
-                className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -right-14 bottom-20 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-4 ${
+                className={`hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border text-xs font-semibold text-white shadow-lg transition-all duration-300 absolute -right-24 bottom-24 z-30 backdrop-blur-xl cursor-pointer hover:scale-105 saas-pill-bob-4 ${
                   sceneIndex === 4
                     ? 'border-pink-400 shadow-pink-500/40 ring-2 ring-pink-400/25 scale-105'
                     : 'border-pink-400/60 shadow-pink-500/20'
@@ -316,44 +316,44 @@ export default function LandingPage({ onLaunchApp }) {
               </button>
 
               {/* iPhone 17 Pro Max Left Side Hardware Buttons (Action + Volume) */}
-              <div className="hidden sm:block absolute -left-[3px] top-24 w-[3px] h-7 rounded-l-sm bg-gradient-to-b from-stone-400 to-stone-600" />
-              <div className="hidden sm:block absolute -left-[3px] top-36 w-[3px] h-11 rounded-l-sm bg-gradient-to-b from-stone-400 to-stone-600" />
-              <div className="hidden sm:block absolute -left-[3px] top-52 w-[3px] h-11 rounded-l-sm bg-gradient-to-b from-stone-400 to-stone-600" />
+              <div className="hidden sm:block absolute -left-[3px] top-28 w-[3px] h-8 rounded-l-sm bg-gradient-to-b from-stone-400 to-stone-600" />
+              <div className="hidden sm:block absolute -left-[3px] top-44 w-[3px] h-14 rounded-l-sm bg-gradient-to-b from-stone-400 to-stone-600" />
+              <div className="hidden sm:block absolute -left-[3px] top-64 w-[3px] h-14 rounded-l-sm bg-gradient-to-b from-stone-400 to-stone-600" />
 
               {/* iPhone 17 Pro Max Right Side Power Button */}
-              <div className="hidden sm:block absolute -right-[3px] top-40 w-[3px] h-16 rounded-r-sm bg-gradient-to-b from-stone-400 to-stone-600" />
+              <div className="hidden sm:block absolute -right-[3px] top-48 w-[3px] h-20 rounded-r-sm bg-gradient-to-b from-stone-400 to-stone-600" />
 
               {/* Brushed Titanium Outer Chassis */}
-              <div className="relative rounded-[3.1rem] p-[5px] bg-gradient-to-br from-[#8c857b] via-[#3a3733] to-[#6e685f] shadow-[0_30px_70px_rgba(0,0,0,0.9),0_0_50px_rgba(245,158,11,0.12)]">
+              <div className="relative rounded-[3.4rem] p-[6px] bg-gradient-to-br from-[#8c857b] via-[#3a3733] to-[#6e685f] shadow-[0_35px_85px_rgba(0,0,0,0.92),0_0_55px_rgba(245,158,11,0.12)]">
                 {/* Ultra-Thin Black Inner Bezel & OLED Screen */}
-                <div className="relative rounded-[2.85rem] bg-[#040408] ring-1 ring-black px-4 pt-3 pb-3.5 overflow-hidden">
+                <div className="relative rounded-[3.1rem] bg-[#040408] ring-1 ring-black px-5 pt-3.5 pb-4 overflow-hidden">
                   {/* Subtle OLED Glass Diagonal Sheen */}
-                  <div className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/[0.025] blur-2xl" />
+                  <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/[0.025] blur-2xl" />
 
                   {/* iOS Status Bar + Dynamic Island */}
-                  <div className="flex items-center justify-between px-2 mb-4 relative z-10">
-                    <span className="text-[11px] font-semibold tracking-tight text-white/90">
+                  <div className="flex items-center justify-between px-2 mb-5 relative z-10">
+                    <span className="text-xs font-semibold tracking-tight text-white/90">
                       9:41
                     </span>
 
                     {/* Dynamic Island Pill */}
-                    <div className="w-[92px] h-[22px] rounded-full bg-black border border-white/10 flex items-center justify-end px-2 shadow-inner">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#0f172a] ring-1 ring-indigo-400/30 flex items-center justify-center">
+                    <div className="w-[106px] h-[25px] rounded-full bg-black border border-white/10 flex items-center justify-end px-2.5 shadow-inner">
+                      <span className="w-3 h-3 rounded-full bg-[#0f172a] ring-1 ring-indigo-400/30 flex items-center justify-center">
                         <span className="w-1 h-1 rounded-full bg-indigo-400/70" />
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5 text-white/90">
-                      <Wifi className="w-3 h-3" />
-                      <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
+                      <Wifi className="w-3.5 h-3.5" />
+                      <BatteryCharging className="w-4 h-4 text-emerald-400" />
                     </div>
                   </div>
 
                   {/* Top App Bar: LIVE MOTION LOOP + Enter App */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-                      <span className="text-[9px] font-bold tracking-wider uppercase text-slate-200">
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+                      <span className="text-[10px] font-bold tracking-wider uppercase text-slate-200">
                         Live Motion Loop
                       </span>
                     </div>
@@ -361,78 +361,78 @@ export default function LandingPage({ onLaunchApp }) {
                     <button
                       type="button"
                       onClick={onLaunchApp}
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-bold text-[11px] shadow-[0_0_18px_rgba(245,158,11,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
                     >
                       <span>Enter App</span>
-                      <ExternalLink className="w-3 h-3 stroke-[2.5]" />
+                      <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
                     </button>
                   </div>
 
-                  {/* Animated Full-Screen Looped Reel Inside iPhone OLED */}
+                  {/* Animated Full-Screen Looped Reel Inside iPhone OLED (Tall Pro Max Proportions) */}
                   <div
                     key={activeScene.id}
-                    className="min-h-[370px] flex flex-col justify-center saas-reel-enter"
+                    className="min-h-[510px] flex flex-col justify-center saas-reel-enter"
                   >
                     {activeScene.id === 'brand' ? (
-                      <div className="text-center py-6 flex flex-col items-center justify-center">
+                      <div className="text-center py-10 flex flex-col items-center justify-center">
                         {/* Clean Logo Without Any White Outline */}
-                        <div className="relative mb-5 group">
-                          <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-cyan-500/35 via-purple-500/35 to-amber-500/30 blur-xl opacity-85" />
+                        <div className="relative mb-6 group">
+                          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-cyan-500/35 via-purple-500/35 to-amber-500/30 blur-xl opacity-85" />
                           <img
                             src="/vellox-logo.png"
                             alt="velloX"
-                            className="relative w-24 h-24 rounded-full object-cover shadow-[0_0_35px_rgba(56,189,248,0.3)] ring-1 ring-white/20"
+                            className="relative w-28 h-28 rounded-full object-cover shadow-[0_0_40px_rgba(56,189,248,0.3)] ring-1 ring-white/20"
                           />
                         </div>
-                        <div className="font-display text-4xl font-black tracking-tight text-white mb-2">
+                        <div className="font-display text-5xl font-black tracking-tight text-white mb-2.5">
                           vellox<span className="text-amber-400">.live</span>
                         </div>
-                        <p className="text-[11px] font-mono uppercase tracking-widest text-slate-400 mb-6">
+                        <p className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-8">
                           {activeScene.subtitle}
                         </p>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-amber-400/30 text-[10px] font-mono text-amber-300">
-                          <Sparkles className="w-3 h-3 animate-spin" />
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-amber-400/30 text-[11px] font-mono text-amber-300">
+                          <Sparkles className="w-3.5 h-3.5 animate-spin" />
                           <span>Initializing Intelligence Loop...</span>
                         </div>
                       </div>
                     ) : (
-                      <div className="flex flex-col justify-between h-full py-2">
+                      <div className="flex flex-col justify-center h-full py-4">
                         <div>
-                          <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300">
+                          <div className="flex items-center justify-between gap-2 mb-3">
+                            <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300">
                               {activeScene.badge}
                             </span>
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-gradient-to-r ${activeScene.accent} text-slate-950`}
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-gradient-to-r ${activeScene.accent} text-slate-950`}
                             >
                               {activeScene.latency}
                             </span>
                           </div>
 
-                          <h3 className="font-display text-xl font-extrabold text-white mb-1">
+                          <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-1.5">
                             {activeScene.title}
                           </h3>
-                          <p className="text-[11px] text-slate-400 mb-4">{activeScene.subtitle}</p>
+                          <p className="text-xs text-slate-400 mb-6">{activeScene.subtitle}</p>
 
                           {/* Typewriter Search Bar */}
-                          <div className="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/[0.05] border border-white/15 mb-4">
-                            <Search className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                            <div className="flex-1 font-mono text-[11px] text-slate-100 truncate">
+                          <div className="flex items-center gap-2.5 px-4 py-3.5 rounded-2xl bg-white/[0.05] border border-white/15 mb-5">
+                            <Search className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                            <div className="flex-1 font-mono text-xs text-slate-100 truncate">
                               {activeScene.query.slice(0, typedChars)}
-                              <span className="inline-block w-0.5 h-3.5 bg-amber-400 ml-0.5 align-middle animate-pulse" />
+                              <span className="inline-block w-0.5 h-4 bg-amber-400 ml-0.5 align-middle animate-pulse" />
                             </div>
                           </div>
 
                           {/* Multimodal Live Waveform + OCR Laser Scan Visual */}
                           {activeScene.id === 'multimodal' && (
-                            <div className="grid grid-cols-2 gap-2 mb-3">
-                              <div className="rounded-xl bg-white/[0.03] border border-cyan-400/25 p-2.5 flex flex-col items-center justify-center">
-                                <div className="flex items-center justify-center gap-1 h-9 mb-1">
+                            <div className="grid grid-cols-2 gap-3 mb-4">
+                              <div className="rounded-2xl bg-white/[0.03] border border-cyan-400/25 p-3.5 flex flex-col items-center justify-center">
+                                <div className="flex items-center justify-center gap-1.5 h-12 mb-1.5">
                                   {['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#4285F4', '#EA4335', '#FBBC05'].map(
                                     (c, idx) => (
                                       <span
                                         key={idx}
-                                        className="w-1 h-7 rounded-full saas-wave-bar"
+                                        className="w-1.5 h-9 rounded-full saas-wave-bar"
                                         style={{
                                           backgroundColor: c,
                                           animationDelay: `${idx * 0.11}s`,
@@ -441,13 +441,13 @@ export default function LandingPage({ onLaunchApp }) {
                                     )
                                   )}
                                 </div>
-                                <span className="text-[10px] font-mono text-cyan-300">Live Voice</span>
+                                <span className="text-[11px] font-mono text-cyan-300">Live Voice</span>
                               </div>
 
-                              <div className="relative rounded-xl bg-white/[0.03] border border-amber-400/25 p-2.5 overflow-hidden flex flex-col items-center justify-center">
+                              <div className="relative rounded-2xl bg-white/[0.03] border border-amber-400/25 p-3.5 overflow-hidden flex flex-col items-center justify-center">
                                 <div className="saas-scan-line absolute inset-x-2 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_8px_#fbbf24]" />
-                                <div className="text-[10px] font-mono text-slate-300 mb-1">OCR SCAN</div>
-                                <div className="w-full space-y-1 opacity-70">
+                                <div className="text-[11px] font-mono text-slate-300 mb-1.5">OCR SCAN</div>
+                                <div className="w-full space-y-1.5 opacity-70">
                                   <div className="h-1.5 rounded bg-white/20 w-4/5 mx-auto" />
                                   <div className="h-1.5 rounded bg-white/15 w-3/5 mx-auto" />
                                 </div>
@@ -456,17 +456,17 @@ export default function LandingPage({ onLaunchApp }) {
                           )}
 
                           {/* Looped Result Rows */}
-                          <div className="space-y-2">
+                          <div className="space-y-2.5">
                             {activeScene.items.map((item, idx) => (
                               <div
                                 key={`${activeScene.id}-${idx}`}
-                                className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10"
+                                className="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-white/[0.04] border border-white/10"
                               >
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <CheckCircle2 className={`w-3.5 h-3.5 flex-shrink-0 ${item.color}`} />
-                                  <span className="text-[11px] text-slate-200 truncate">{item.label}</span>
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <CheckCircle2 className={`w-4 h-4 flex-shrink-0 ${item.color}`} />
+                                  <span className="text-xs text-slate-200 truncate">{item.label}</span>
                                 </div>
-                                <span className="ml-2 px-1.5 py-0.5 rounded-md text-[9px] font-mono bg-white/[0.06] text-slate-300 flex-shrink-0">
+                                <span className="ml-2 px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/[0.06] text-slate-300 flex-shrink-0">
                                   {item.tag}
                                 </span>
                               </div>
@@ -478,7 +478,7 @@ export default function LandingPage({ onLaunchApp }) {
                   </div>
 
                   {/* Bottom Progress Pills */}
-                  <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                  <div className="flex items-center justify-between pt-4 border-t border-white/10">
                     <div className="flex items-center gap-1.5">
                       {LOOP_SCENES.map((scene, idx) => (
                         <button
@@ -494,14 +494,14 @@ export default function LandingPage({ onLaunchApp }) {
                         />
                       ))}
                     </div>
-                    <span className="text-[10px] font-mono text-slate-500">
+                    <span className="text-[11px] font-mono text-slate-500">
                       {sceneIndex + 1} / {LOOP_SCENES.length}
                     </span>
                   </div>
 
                   {/* iOS Home Indicator */}
-                  <div className="mt-3 flex justify-center">
-                    <div className="w-28 h-1 rounded-full bg-white/30" />
+                  <div className="mt-4 flex justify-center">
+                    <div className="w-32 h-1 rounded-full bg-white/30" />
                   </div>
                 </div>
               </div>
