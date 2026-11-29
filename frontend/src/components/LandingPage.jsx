@@ -267,41 +267,73 @@ export default function LandingPage({ onLaunchApp }) {
                     }`}
                   />
 
-                  {/* Custom velloX Glowing Card Opener (Same amber-magenta glow effect, velloX symbol + name) */}
+                  {/* Custom velloX Cyber PCB Opener Card (Matches CyberDashboardBackground colors & circuit animation) */}
                   {showVelloxIntro && (
-                    <div className="absolute inset-0 z-0 bg-black flex items-end justify-center px-5 pb-20 overflow-hidden">
-                      {/* Ambient top-right subtle cyan/magenta light streak */}
-                      <div className="pointer-events-none absolute top-16 -right-10 w-56 h-56 rounded-full bg-purple-600/20 blur-3xl" />
+                    <div className="absolute inset-0 z-0 bg-[#050816] flex items-end justify-center px-5 pb-20 overflow-hidden">
+                      {/* Ambient Cyber Cyan/Indigo Glow */}
+                      <div className="pointer-events-none absolute top-16 -right-10 w-60 h-60 rounded-full bg-cyan-500/15 blur-3xl" />
 
-                      {/* Glowing Amber -> Magenta -> Dark Card Rising Smoothly */}
-                      <div className="saas-vellox-card-rise relative w-full h-[380px] rounded-tl-[2.2rem] rounded-tr-2xl rounded-b-3xl overflow-hidden border-t-2 border-l-2 border-amber-200/80 shadow-[0_0_70px_rgba(245,158,11,0.45),0_0_120px_rgba(217,70,239,0.25)]">
-                        {/* Exact Warm Amber -> Orange -> Magenta -> Deep Purple -> Black Gradient */}
+                      {/* Glowing Deep Midnight Cyber Card Rising Smoothly */}
+                      <div className="saas-vellox-card-rise relative w-full h-[380px] rounded-tl-[2.2rem] rounded-tr-2xl rounded-b-3xl overflow-hidden border-t-2 border-l-2 border-cyan-400/75 shadow-[0_0_65px_rgba(34,211,238,0.28),0_0_120px_rgba(99,102,241,0.22)]">
+                        {/* Exact Midnight Cyber Navy -> Indigo -> Deep Slate Gradient */}
                         <div
                           className="absolute inset-0"
                           style={{
                             background:
-                              'radial-gradient(circle at 12% 18%, #fef08a 0%, #f59e0b 20%, #ea580c 42%, #a21caf 68%, #090514 95%)',
+                              'radial-gradient(circle at 15% 18%, rgba(34, 211, 238, 0.24) 0%, rgba(59, 130, 246, 0.16) 26%, rgba(15, 23, 42, 0.94) 65%, #050816 100%)',
                           }}
                         />
-                        {/* Soft right-side dark fade */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-black/85" />
+
+                        {/* Animated Cyber PCB Circuit Traces & Pulsing Nodes */}
+                        <svg
+                          className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
+                          viewBox="0 0 360 380"
+                          fill="none"
+                        >
+                          <path
+                            d="M 0 95 L 70 95 L 105 130 L 260 130"
+                            stroke="rgba(56, 189, 248, 0.35)"
+                            strokeWidth="1.2"
+                          />
+                          <path
+                            d="M 360 175 L 250 175 L 215 210 L 85 210"
+                            stroke="rgba(99, 102, 241, 0.35)"
+                            strokeWidth="1.2"
+                          />
+                          <path
+                            d="M 40 380 L 40 285 L 90 245 L 290 245"
+                            stroke="rgba(56, 189, 248, 0.25)"
+                            strokeWidth="1"
+                          />
+                          <circle cx="260" cy="130" r="3.5" fill="#38bdf8" className="animate-pulse" />
+                          <circle cx="85" cy="210" r="3.5" fill="#818cf8" className="animate-pulse" />
+                          <circle cx="290" cy="245" r="3" fill="#22d3ee" className="animate-ping" />
+                          <circle cx="105" cy="130" r="2" fill="#38bdf8" opacity="0.6" />
+                        </svg>
+
+                        {/* Subtle HUD Telemetry Stamp */}
+                        <div className="relative z-10 px-7 pt-5 flex items-center justify-end">
+                          <span className="text-[10px] font-mono text-cyan-300/75 tracking-wider">
+                            LAT: 0.12ms
+                          </span>
+                        </div>
 
                         {/* velloX Symbol + velloX Name */}
-                        <div className="relative z-10 p-7 flex items-center gap-3.5">
+                        <div className="relative z-10 px-7 pt-2 flex items-center gap-3.5">
                           <img
                             src="/vellox-logo.png"
                             alt="velloX"
-                            className="w-11 h-11 rounded-xl object-cover shadow-[0_0_20px_rgba(255,255,255,0.4)] ring-1 ring-white/40"
+                            className="w-11 h-11 rounded-xl object-cover shadow-[0_0_24px_rgba(34,211,238,0.45)] ring-1 ring-cyan-400/50"
                           />
-                          <span className="font-display text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+                          <span className="font-display text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_12px_rgba(34,211,238,0.35)]">
                             velloX
                           </span>
                         </div>
 
-                        {/* Subtle bottom tagline inside the glowing card */}
-                        <div className="relative z-10 px-7 mt-36">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/20 backdrop-blur-md text-[10px] font-mono uppercase tracking-widest text-amber-100">
-                            <Sparkles className="w-3 h-3 text-amber-300" />
+                        {/* Subtle bottom tagline inside the cyber card */}
+                        <div className="relative z-10 px-7 mt-32">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/50 border border-cyan-400/35 backdrop-blur-md text-[10px] font-mono uppercase tracking-widest text-cyan-200">
+                            <Sparkles className="w-3 h-3 text-cyan-400" />
                             <span>AI Search &amp; Intelligence</span>
                           </div>
                         </div>
