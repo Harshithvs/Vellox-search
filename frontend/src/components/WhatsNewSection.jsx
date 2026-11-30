@@ -2,139 +2,200 @@ import React, { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Search,
-  Sparkles,
-  Mic,
-  ShieldCheck,
-  Gamepad2,
   Zap,
+  ShieldCheck,
+  Lock,
+  Code2,
+  PieChart,
   CheckCircle2,
+  Circle,
+  Mic,
+  Gamepad2,
 } from 'lucide-react';
 
 const UPDATES = [
   {
-    id: 'trie-autocomplete',
+    id: 'trie-intelligence',
     badge: 'New feature',
-    title: 'velloX O(L) Trie: Sub-3ms predictive search & 3x history boost',
+    title: 'Trie Intelligence: Sub-3ms prefix & latency charts',
     description:
-      'Deterministic prefix matching returns ranked suggestions in milliseconds regardless of dataset size.',
-    gradient: 'from-cyan-500/20 via-blue-600/20 to-indigo-600/25',
+      'Monitor query speed and 3x history ranking in real time with deterministic O(L) Trie lookup breakdowns and platform telemetry.',
+    headerBg: 'bg-gradient-to-br from-[#3b1668] via-[#1c1347] to-[#0c1024]',
     preview: (
-      <div className="w-full h-full p-3.5 flex flex-col justify-center gap-2">
-        <div className="rounded-xl bg-[#0b1024]/95 border border-cyan-400/30 px-3 py-2 flex items-center justify-between shadow-lg">
-          <div className="flex items-center gap-2">
-            <Search className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="text-[11px] font-mono text-slate-200">react 19 hooks</span>
+      <div className="w-full h-full p-4 flex items-center justify-center">
+        <div className="w-full h-full rounded-2xl bg-[#0a0d1a]/95 border border-white/10 shadow-2xl p-3 flex gap-3 overflow-hidden">
+          {/* Mini Left Sidebar */}
+          <div className="w-10 rounded-xl bg-white/[0.03] border border-white/5 p-2 flex flex-col gap-2">
+            <div className="w-3.5 h-3.5 rounded bg-sky-400" />
+            <div className="w-full h-1.5 rounded-full bg-white/15 mt-1" />
+            <div className="w-4/5 h-1.5 rounded-full bg-white/10" />
+            <div className="w-full h-1.5 rounded-full bg-white/10" />
           </div>
-          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
-            1.2ms
-          </span>
-        </div>
-        <div className="rounded-xl bg-[#0b1024]/85 border border-white/10 p-2 space-y-1.5">
-          <div className="flex items-center justify-between text-[10px] text-slate-300 px-1">
-            <span>react 19 useOptimistic</span>
-            <span className="text-amber-400 font-mono text-[9px]">3x History</span>
-          </div>
-          <div className="flex items-center justify-between text-[10px] text-slate-400 px-1">
-            <span>react 19 server actions</span>
-            <span className="text-cyan-400 font-mono text-[9px]">Trie</span>
+
+          {/* Main Telemetry Area */}
+          <div className="flex-1 flex flex-col justify-between py-0.5">
+            <div className="text-[11px] font-medium text-slate-300">
+              Trie Speed <span className="text-slate-500">•</span>{' '}
+              <span className="text-emerald-400 font-semibold">1.20 ms</span>
+            </div>
+
+            <div className="flex items-center gap-3.5 my-auto">
+              {/* Multi-Color SVG Doughnut Chart */}
+              <svg className="w-16 h-16 flex-shrink-0 -rotate-90" viewBox="0 0 36 36">
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="13"
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth="5"
+                  strokeDasharray="24 82"
+                  strokeDashoffset="0"
+                />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="13"
+                  fill="none"
+                  stroke="#a855f7"
+                  strokeWidth="5"
+                  strokeDasharray="28 82"
+                  strokeDashoffset="-24"
+                />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="13"
+                  fill="none"
+                  stroke="#10b981"
+                  strokeWidth="5"
+                  strokeDasharray="16 82"
+                  strokeDashoffset="-52"
+                />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="13"
+                  fill="none"
+                  stroke="#f59e0b"
+                  strokeWidth="5"
+                  strokeDasharray="14 82"
+                  strokeDashoffset="-68"
+                />
+              </svg>
+
+              {/* Glowing Horizontal Bars */}
+              <div className="flex-1 space-y-2">
+                <div className="h-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-400 w-full" />
+                <div className="h-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-4/5" />
+                <div className="h-2 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 w-3/4" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
     ),
   },
   {
-    id: 'voice-lens',
+    id: 'federated-flow',
     badge: 'New feature',
-    title: 'velloX Voice & Lens OCR Intelligence',
+    title: 'Federated Search Matrix in real time',
     description:
-      'Speak in 10+ languages with live Web Audio frequency bars or drop any screenshot for instant OCR search.',
-    gradient: 'from-indigo-500/20 via-purple-600/20 to-pink-500/20',
+      'Dispatch concurrent queries across YouTube, LinkedIn, Monster, Foundit, and Reels with instant suggestions and live payload inspection.',
+    headerBg: 'bg-gradient-to-br from-[#0e4e63] via-[#0c2b48] to-[#091224]',
     preview: (
-      <div className="w-full h-full p-3.5 flex items-center justify-center gap-2.5">
-        <div className="flex-1 rounded-xl bg-[#0b1024]/95 border border-indigo-400/30 p-3 flex flex-col items-center justify-center gap-2 shadow-lg">
-          <Mic className="w-4 h-4 text-indigo-400" />
-          <div className="flex items-center gap-1 h-7">
+      <div className="w-full h-full p-4 flex items-center justify-center">
+        <div className="w-full rounded-2xl bg-[#0a0f1d]/95 border border-white/10 shadow-2xl p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/25">
+              Asyncio Live
+            </span>
+            <span className="text-[10px] text-slate-400">Parallel</span>
+          </div>
+
+          <div className="space-y-2 pt-0.5">
+            <div className="flex items-center gap-2 text-xs text-slate-400">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <span className="truncate">YouTube &amp; Reels video index</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-slate-200">
+              <Circle className="w-4 h-4 text-sky-400/70 flex-shrink-0" />
+              <span className="truncate">LinkedIn &amp; Monster career feed</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-slate-200">
+              <Circle className="w-4 h-4 text-sky-400/70 flex-shrink-0" />
+              <span className="truncate">Sync Content Inspector JSON</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'privacy-kids-shield',
+    badge: 'New feature',
+    title: 'Air-gapped Profile & Kids Shield',
+    description:
+      'Your profiles and saved credentials stay 100% private in your browser—with PIN-gated Kids Mode, bedtime lock, and zero chat tracking.',
+    headerBg: 'bg-gradient-to-br from-[#4c1d95] via-[#2e1065] to-[#120b29]',
+    preview: (
+      <div className="w-full h-full p-5 relative flex items-center justify-center">
+        {/* Top-Left Mini Tile */}
+        <div className="absolute top-4 left-7 w-9 h-9 rounded-xl bg-[#0e1226]/95 border border-white/10 flex items-center justify-center shadow-lg">
+          <Zap className="w-4 h-4 text-amber-400" />
+        </div>
+        {/* Top-Right Mini Tile */}
+        <div className="absolute top-4 right-7 w-9 h-9 rounded-xl bg-[#0e1226]/95 border border-white/10 flex items-center justify-center shadow-lg">
+          <PieChart className="w-4 h-4 text-purple-300" />
+        </div>
+        {/* Bottom-Left Mini Tile */}
+        <div className="absolute bottom-4 left-7 w-9 h-9 rounded-xl bg-[#0e1226]/95 border border-white/10 flex items-center justify-center shadow-lg">
+          <Lock className="w-4 h-4 text-emerald-400" />
+        </div>
+        {/* Bottom-Right Mini Tile */}
+        <div className="absolute bottom-4 right-7 w-9 h-9 rounded-xl bg-[#0e1226]/95 border border-white/10 flex items-center justify-center shadow-lg">
+          <Code2 className="w-4 h-4 text-pink-400" />
+        </div>
+
+        {/* Center Glowing Shield Tile */}
+        <div className="w-16 h-16 rounded-2xl bg-indigo-500/30 border border-indigo-300/35 shadow-[0_0_40px_rgba(99,102,241,0.4)] flex items-center justify-center backdrop-blur-md">
+          <ShieldCheck className="w-7 h-7 text-white" />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'voice-lens-ocr',
+    badge: 'New feature',
+    title: 'Multimodal Voice & Lens OCR',
+    description:
+      'Speak naturally across 10+ languages with live Web Audio frequency bars or drop any image for instant Tesseract.js text search.',
+    headerBg: 'bg-gradient-to-br from-[#1e3a8a] via-[#172554] to-[#090d20]',
+    preview: (
+      <div className="w-full h-full p-4 flex items-center justify-center">
+        <div className="w-full rounded-2xl bg-[#0a0f1d]/95 border border-white/10 shadow-2xl p-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
+              <Mic className="w-5 h-5 text-blue-400" />
+            </div>
+            <div>
+              <div className="text-xs font-semibold text-white">Voice &amp; OCR</div>
+              <div className="text-[10px] text-cyan-300 font-mono">10 Languages</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-1 h-8">
             {['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#4285F4'].map((c, idx) => (
               <span
                 key={idx}
-                className="w-1 rounded-full saas-wave-bar"
+                className="w-1.5 rounded-full saas-wave-bar"
                 style={{
-                  height: `${14 + (idx % 3) * 6}px`,
+                  height: `${16 + (idx % 3) * 6}px`,
                   backgroundColor: c,
                   animationDelay: `${idx * 0.12}s`,
                 }}
               />
             ))}
           </div>
-          <span className="text-[9px] font-mono text-indigo-300">10 Languages</span>
-        </div>
-        <div className="flex-1 rounded-xl bg-[#0b1024]/95 border border-amber-400/30 p-3 flex flex-col items-center justify-center gap-1.5 shadow-lg relative overflow-hidden">
-          <div className="saas-scan-line absolute inset-x-2 h-0.5 bg-amber-400/80 shadow-[0_0_8px_#fbbf24]" />
-          <Sparkles className="w-4 h-4 text-amber-400" />
-          <span className="text-[10px] font-semibold text-white">velloX Lens</span>
-          <span className="text-[9px] font-mono text-slate-400">OCR Ready</span>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: 'kids-shield',
-    badge: 'New feature',
-    title: 'Kids Mode & PIN Bedtime Shield',
-    description:
-      'Dedicated child-safe discovery portal with real-time query filtering, safe alternatives, and bedtime lock.',
-    gradient: 'from-emerald-500/20 via-teal-600/20 to-cyan-500/20',
-    preview: (
-      <div className="w-full h-full p-3.5 flex flex-col justify-center gap-2">
-        <div className="rounded-xl bg-[#0b1024]/95 border border-emerald-400/35 p-2.5 flex items-center justify-between shadow-lg">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            </div>
-            <div>
-              <div className="text-[11px] font-semibold text-white">Kids Portal Safe</div>
-              <div className="text-[9px] text-emerald-300 font-mono">PIN Lock Active</div>
-            </div>
-          </div>
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-1.5 text-[10px] text-slate-200 text-center">
-            🚀 Space Science
-          </div>
-          <div className="rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-1.5 text-[10px] text-slate-200 text-center">
-            🦕 Dinosaurs
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: 'federated-search',
-    badge: 'New feature',
-    title: 'Parallel Asyncio Federated Engine',
-    description:
-      'Dispatches concurrent queries across developer, video, and career platforms and ranks unified intelligence cards.',
-    gradient: 'from-purple-500/20 via-fuchsia-600/20 to-indigo-500/20',
-    preview: (
-      <div className="w-full h-full p-3.5 flex flex-col justify-center gap-2">
-        <div className="flex items-center justify-between rounded-xl bg-[#0b1024]/95 border border-purple-400/30 px-3 py-2">
-          <div className="flex items-center gap-2">
-            <Zap className="w-3.5 h-3.5 text-purple-400" />
-            <span className="text-[11px] font-semibold text-white">asyncio.gather</span>
-          </div>
-          <span className="text-[9px] font-mono text-purple-300">Parallel</span>
-        </div>
-        <div className="grid grid-cols-3 gap-1.5 text-center">
-          {['YouTube', 'LinkedIn', 'Reels'].map((p) => (
-            <div
-              key={p}
-              className="rounded-lg bg-white/[0.06] border border-white/10 py-1.5 text-[10px] font-medium text-slate-200"
-            >
-              {p}
-            </div>
-          ))}
         </div>
       </div>
     ),
@@ -142,21 +203,23 @@ const UPDATES = [
   {
     id: 'offline-arcade',
     badge: 'New feature',
-    title: 'Auto-Launching Offline Surf & Dino Arcade',
+    title: 'Auto-Launching Offline Arcade',
     description:
-      '2.5s connection heartbeat detects drops automatically and launches a playable HTML5 Canvas arcade.',
-    gradient: 'from-amber-500/20 via-orange-600/20 to-rose-500/20',
+      'Active 2.5s network heartbeat detects offline drops automatically and launches a playable HTML5 Canvas Surf & Dino game.',
+    headerBg: 'bg-gradient-to-br from-[#78350f] via-[#451a03] to-[#130a06]',
     preview: (
-      <div className="w-full h-full p-3.5 flex flex-col items-center justify-center gap-2">
-        <div className="w-full rounded-xl bg-[#0b1024]/95 border border-amber-400/30 p-3 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Gamepad2 className="w-5 h-5 text-amber-400" />
+      <div className="w-full h-full p-4 flex items-center justify-center">
+        <div className="w-full rounded-2xl bg-[#0a0d1a]/95 border border-white/10 shadow-2xl p-3.5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center">
+              <Gamepad2 className="w-5 h-5 text-amber-400" />
+            </div>
             <div>
-              <div className="text-[11px] font-semibold text-white">Surf &amp; Dino Mode</div>
-              <div className="text-[9px] font-mono text-amber-300">HTML5 Canvas + Audio</div>
+              <div className="text-xs font-semibold text-white">Surf &amp; Dino Mode</div>
+              <div className="text-[10px] text-amber-300 font-mono">Auto-Launch Offline</div>
             </div>
           </div>
-          <span className="text-lg">🏄</span>
+          <span className="text-xl">🏄</span>
         </div>
       </div>
     ),
@@ -175,16 +238,16 @@ export default function WhatsNewSection({ onLaunchApp }) {
 
   return (
     <section className="mt-20 sm:mt-24">
-      {/* Header Row (Slack "What's new" Layout) */}
+      {/* Header Row */}
       <div className="flex items-end justify-between gap-4 mb-7">
         <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             What&apos;s new in velloX
           </h2>
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4 cursor-pointer transition-colors"
+            className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-sky-400 hover:text-sky-300 cursor-pointer transition-colors"
           >
             <span>{showAll ? 'Show carousel view' : 'See all updates'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -198,7 +261,7 @@ export default function WhatsNewSection({ onLaunchApp }) {
               type="button"
               onClick={() => handleScroll('left')}
               aria-label="Scroll left"
-              className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 flex items-center justify-center transition-all cursor-pointer hover:scale-105"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.12] text-slate-200 flex items-center justify-center transition-all cursor-pointer hover:scale-105"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -206,7 +269,7 @@ export default function WhatsNewSection({ onLaunchApp }) {
               type="button"
               onClick={() => handleScroll('right')}
               aria-label="Scroll right"
-              className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 flex items-center justify-center transition-all cursor-pointer hover:scale-105"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.12] text-slate-200 flex items-center justify-center transition-all cursor-pointer hover:scale-105"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -227,37 +290,30 @@ export default function WhatsNewSection({ onLaunchApp }) {
           <div
             key={item.id}
             onClick={onLaunchApp}
-            className={`group rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col ${
-              showAll ? 'w-full' : 'min-w-[300px] sm:min-w-[350px] lg:min-w-[370px] snap-start flex-shrink-0'
+            className={`group rounded-2xl bg-[#080b18] border border-white/10 hover:border-indigo-400/45 overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col shadow-xl ${
+              showAll ? 'w-full' : 'min-w-[300px] sm:min-w-[355px] lg:min-w-[375px] snap-start flex-shrink-0'
             }`}
           >
-            {/* Top Visual Preview Card Banner */}
-            <div
-              className={`h-44 bg-gradient-to-br ${item.gradient} border-b border-white/10 relative overflow-hidden`}
-            >
+            {/* Top Saturated Gradient Banner with Floating Dark UI Card */}
+            <div className={`h-48 ${item.headerBg} relative overflow-hidden`}>
               {item.preview}
             </div>
 
-            {/* Card Body */}
-            <div className="p-5 flex-1 flex flex-col">
-              <div className="mb-3">
-                <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+            {/* Solid Dark Obsidian Card Body */}
+            <div className="p-6 flex-1 flex flex-col">
+              <div className="mb-3.5">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
                   {item.badge}
                 </span>
               </div>
 
-              <h3 className="font-display text-lg font-bold text-white leading-snug mb-2 group-hover:text-cyan-300 transition-colors">
+              <h3 className="font-display text-xl font-extrabold text-white leading-snug mb-2.5 group-hover:text-sky-300 transition-colors">
                 {item.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed flex-1">
+              <p className="text-sm text-slate-400 leading-relaxed flex-1">
                 {item.description}
               </p>
-
-              <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-cyan-400 opacity-85 group-hover:opacity-100">
-                <span>Try in velloX</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
             </div>
           </div>
         ))}
