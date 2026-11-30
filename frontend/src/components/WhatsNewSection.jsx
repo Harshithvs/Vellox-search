@@ -291,27 +291,29 @@ export default function WhatsNewSection({ onLaunchApp }) {
             key={item.id}
             onClick={onLaunchApp}
             className={`group rounded-2xl bg-[#080b18] border border-white/10 hover:border-indigo-400/45 overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col shadow-xl ${
-              showAll ? 'w-full' : 'min-w-[300px] sm:min-w-[355px] lg:min-w-[375px] snap-start flex-shrink-0'
+              showAll
+                ? 'w-full aspect-square'
+                : 'w-[310px] sm:w-[350px] lg:w-[365px] h-[365px] snap-start flex-shrink-0'
             }`}
           >
             {/* Top Saturated Gradient Banner with Floating Dark UI Card */}
-            <div className={`h-48 ${item.headerBg} relative overflow-hidden`}>
+            <div className={`h-44 ${item.headerBg} relative overflow-hidden flex-shrink-0`}>
               {item.preview}
             </div>
 
             {/* Solid Dark Obsidian Card Body */}
-            <div className="p-6 flex-1 flex flex-col">
-              <div className="mb-3.5">
+            <div className="p-5 flex-1 flex flex-col">
+              <div className="mb-2.5">
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
                   {item.badge}
                 </span>
               </div>
 
-              <h3 className="font-display text-xl font-extrabold text-white leading-snug mb-2.5 group-hover:text-sky-300 transition-colors">
+              <h3 className="font-display text-lg font-extrabold text-white leading-snug mb-2 group-hover:text-sky-300 transition-colors">
                 {item.title}
               </h3>
 
-              <p className="text-sm text-slate-400 leading-relaxed flex-1">
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-3">
                 {item.description}
               </p>
             </div>
