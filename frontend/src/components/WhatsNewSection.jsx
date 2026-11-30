@@ -25,70 +25,112 @@ const UPDATES = [
       <div className="w-full h-full p-4 flex items-center justify-center">
         <div className="w-full h-full rounded-2xl bg-[#0a0d1a]/95 border border-white/10 shadow-2xl p-3 flex gap-3 overflow-hidden">
           {/* Mini Left Sidebar */}
-          <div className="w-10 rounded-xl bg-white/[0.03] border border-white/5 p-2 flex flex-col gap-2">
-            <div className="w-3.5 h-3.5 rounded bg-sky-400" />
-            <div className="w-full h-1.5 rounded-full bg-white/15 mt-1" />
-            <div className="w-4/5 h-1.5 rounded-full bg-white/10" />
-            <div className="w-full h-1.5 rounded-full bg-white/10" />
+          <div className="w-12 rounded-xl bg-white/[0.03] border border-white/5 p-1.5 flex flex-col items-center gap-2">
+            <img
+              src="/vellox-logo.png"
+              alt="velloX"
+              className="w-4 h-4 rounded object-cover ring-1 ring-cyan-400/40"
+            />
+            <span className="text-[8px] font-mono text-cyan-300 bg-cyan-500/15 px-1.5 py-0.5 rounded w-full text-center">
+              O(L)
+            </span>
+            <span className="text-[8px] font-mono text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded w-full text-center">
+              3x
+            </span>
+            <span className="text-[8px] font-mono text-purple-300 bg-purple-500/10 px-1.5 py-0.5 rounded w-full text-center">
+              DFS
+            </span>
           </div>
 
           {/* Main Telemetry Area */}
-          <div className="flex-1 flex flex-col justify-between py-0.5">
-            <div className="text-[11px] font-medium text-slate-300">
-              Trie Speed <span className="text-slate-500">•</span>{' '}
-              <span className="text-emerald-400 font-semibold">1.20 ms</span>
+          <div className="flex-1 flex flex-col justify-between py-0.5 min-w-0">
+            <div className="flex items-center justify-between text-[11px] font-medium text-slate-300">
+              <span>
+                Trie Speed <span className="text-slate-500">•</span>{' '}
+                <span className="text-emerald-400 font-semibold">1.20 ms</span>
+              </span>
+              <span className="text-[9px] font-mono text-slate-400">Live Index</span>
             </div>
 
-            <div className="flex items-center gap-3.5 my-auto">
-              {/* Multi-Color SVG Doughnut Chart */}
-              <svg className="w-16 h-16 flex-shrink-0 -rotate-90" viewBox="0 0 36 36">
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="13"
-                  fill="none"
-                  stroke="#38bdf8"
-                  strokeWidth="5"
-                  strokeDasharray="24 82"
-                  strokeDashoffset="0"
-                />
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="13"
-                  fill="none"
-                  stroke="#a855f7"
-                  strokeWidth="5"
-                  strokeDasharray="28 82"
-                  strokeDashoffset="-24"
-                />
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="13"
-                  fill="none"
-                  stroke="#10b981"
-                  strokeWidth="5"
-                  strokeDasharray="16 82"
-                  strokeDashoffset="-52"
-                />
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="13"
-                  fill="none"
-                  stroke="#f59e0b"
-                  strokeWidth="5"
-                  strokeDasharray="14 82"
-                  strokeDashoffset="-68"
-                />
-              </svg>
+            <div className="flex items-center gap-3 my-auto">
+              {/* Multi-Color SVG Doughnut Chart with O(L) Center */}
+              <div className="relative w-14 h-14 flex-shrink-0 flex items-center justify-center">
+                <svg className="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="13"
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth="4.5"
+                    strokeDasharray="24 82"
+                    strokeDashoffset="0"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="13"
+                    fill="none"
+                    stroke="#a855f7"
+                    strokeWidth="4.5"
+                    strokeDasharray="28 82"
+                    strokeDashoffset="-24"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="13"
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="4.5"
+                    strokeDasharray="16 82"
+                    strokeDashoffset="-52"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="13"
+                    fill="none"
+                    stroke="#f59e0b"
+                    strokeWidth="4.5"
+                    strokeDasharray="14 82"
+                    strokeDashoffset="-68"
+                  />
+                </svg>
+                <span className="absolute text-[9px] font-mono font-bold text-white">O(L)</span>
+              </div>
 
-              {/* Glowing Horizontal Bars */}
-              <div className="flex-1 space-y-2">
-                <div className="h-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-400 w-full" />
-                <div className="h-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-4/5" />
-                <div className="h-2 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 w-3/4" />
+              {/* Labeled velloX Telemetry Bars */}
+              <div className="flex-1 space-y-1.5 min-w-0">
+                <div>
+                  <div className="flex justify-between text-[9px] font-mono text-slate-300 mb-0.5">
+                    <span>History 3x</span>
+                    <span className="text-purple-300">0.4ms</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-400 w-[92%]" />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[9px] font-mono text-slate-300 mb-0.5">
+                    <span>Prefix Match</span>
+                    <span className="text-emerald-300">0.5ms</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-[78%]" />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[9px] font-mono text-slate-300 mb-0.5">
+                    <span>Trie DFS</span>
+                    <span className="text-amber-300">0.3ms</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500 w-[64%]" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
