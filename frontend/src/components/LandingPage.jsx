@@ -17,6 +17,7 @@ import {
   Wifi,
   BatteryCharging,
 } from 'lucide-react';
+import WhatsNewSection from './WhatsNewSection';
 
 export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
@@ -373,6 +374,9 @@ export default function LandingPage({ onLaunchApp }) {
             </div>
           </div>
         </div>
+
+        {/* What's New in velloX Carousel Section */}
+        <WhatsNewSection onLaunchApp={onLaunchApp} />
 
         {/* Bento Grid Features Section */}
         <section id="features" className="mt-24 sm:mt-28">
