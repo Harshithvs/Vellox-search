@@ -193,36 +193,37 @@ export default function LandingPage({ onLaunchApp }) {
               {/* Floating Edge Pill 1: Top-Left (Amber Glow) */}
               <a
                 href="#features"
-                className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border border-amber-400/70 text-xs font-semibold text-white shadow-lg shadow-amber-500/25 transition-all duration-300 absolute -left-24 top-24 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-1"
+                title="512-D Ontological Intent Router"
+                className="hidden md:flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#090b16]/95 border border-amber-400/70 text-[13px] font-semibold text-white whitespace-nowrap shadow-lg shadow-amber-500/25 transition-all duration-300 absolute -left-28 top-24 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-1"
               >
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
-                <span>Trie Flow</span>
+                <Zap className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <span>512-D Intent Router</span>
               </a>
 
               {/* Floating Edge Pill 2: Upper-Right (Purple Glow) */}
               <a
                 href="#architecture"
-                className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border border-purple-400/70 text-xs font-semibold text-white shadow-lg shadow-purple-500/25 transition-all duration-300 absolute -right-24 top-40 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-2"
+                className="hidden md:flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#090b16]/95 border border-purple-400/70 text-sm font-semibold text-white whitespace-nowrap shadow-lg shadow-purple-500/25 transition-all duration-300 absolute -right-24 top-40 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-2"
               >
-                <PieChart className="w-3.5 h-3.5 text-purple-400" />
+                <PieChart className="w-4 h-4 text-purple-400 flex-shrink-0" />
                 <span>Federated</span>
               </a>
 
               {/* Floating Edge Pill 3: Lower-Left (Cyan Glow) */}
               <a
                 href="#features"
-                className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border border-cyan-400/70 text-xs font-semibold text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 absolute -left-24 bottom-40 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-3"
+                className="hidden md:flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#090b16]/95 border border-cyan-400/70 text-sm font-semibold text-white whitespace-nowrap shadow-lg shadow-cyan-500/25 transition-all duration-300 absolute -left-28 bottom-40 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-3"
               >
-                <AudioLines className="w-3.5 h-3.5 text-cyan-400" />
+                <AudioLines className="w-4 h-4 text-cyan-400 flex-shrink-0" />
                 <span>Voice &amp; Lens</span>
               </a>
 
               {/* Floating Edge Pill 4: Bottom-Right (Pink Glow) */}
               <a
                 href="#features"
-                className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#090b16]/95 border border-pink-400/70 text-xs font-semibold text-white shadow-lg shadow-pink-500/25 transition-all duration-300 absolute -right-24 bottom-24 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-4"
+                className="hidden md:flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#090b16]/95 border border-pink-400/70 text-sm font-semibold text-white whitespace-nowrap shadow-lg shadow-pink-500/25 transition-all duration-300 absolute -right-24 bottom-24 z-30 backdrop-blur-xl hover:scale-105 saas-pill-bob-4"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-pink-400" />
+                <ShieldCheck className="w-4 h-4 text-pink-400 flex-shrink-0" />
                 <span>Kids Shield</span>
               </a>
 
