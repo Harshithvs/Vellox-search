@@ -46,12 +46,6 @@ const TRIE_STATES = [
   { badge: '3x Boosted', subtitle: 'Personal History Priority', barWidth: '96%' },
 ];
 
-const GOOGLE_STATES = [
-  '✓ Verified',
-  '✓ Direct TLS 1.3',
-  '✓ 0 Detours',
-];
-
 const GUARDRAIL_STATES = [
   '✓ Safe Content Verified',
   '✓ 100% Kid-Safe Active',
@@ -80,7 +74,6 @@ export default function ReimagineSection({ onLaunchApp }) {
   const routerState = ROUTER_STATES[routerClicks % ROUTER_STATES.length];
   const trieState = TRIE_STATES[trieClicks % TRIE_STATES.length];
   const guardrailStatus = GUARDRAIL_STATES[guardrailClicks % GUARDRAIL_STATES.length];
-  const googleStatus = GOOGLE_STATES[googleClicks % GOOGLE_STATES.length];
   const shieldState = SHIELD_STATES[shieldClicks % SHIELD_STATES.length];
 
   return (
@@ -1014,14 +1007,13 @@ export default function ReimagineSection({ onLaunchApp }) {
                           </div>
                         </div>
 
-                        {/* Live Shimmering Verified Google URL Strip */}
-                        <div className="relative z-10 overflow-hidden flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/45 border border-sky-400/25 backdrop-blur-md text-[10px] font-mono">
+                        {/* Live Shimmering Google URL Strip */}
+                        <div className="relative z-10 overflow-hidden flex items-center justify-center px-3 py-1.5 rounded-xl bg-black/45 border border-sky-400/25 backdrop-blur-md text-[10px] font-mono">
                           <div className="guardrail-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky-300/20 to-transparent" />
                           <span className="relative text-sky-300 inline-flex items-center gap-1.5">
                             <Lock className="w-2.5 h-2.5 text-emerald-400" />
                             https://google.com
                           </span>
-                          <span className="relative text-emerald-300 font-semibold">{googleStatus}</span>
                         </div>
                       </button>
 
