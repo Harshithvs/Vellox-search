@@ -353,82 +353,165 @@ export default function ReimagineSection({ onLaunchApp }) {
                         />
 
                         <div className="relative z-10 flex items-center justify-between">
-                          {/* Animated Lightning Trie Core + Reverse Orbit Ring + Drifting Speed Glyphs */}
-                          <div className="relative flex items-center gap-2">
-                            <div className="relative w-11 h-11 flex items-center justify-center">
+                          {/* Animated Interlocking Twin-Gear Turbo Engine + Live 4-Cylinder Micro-Pistons */}
+                          <div className="relative flex items-center gap-2.5">
+                            <div className="relative w-12 h-12 flex items-center justify-center">
                               <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-amber-400/50" />
                               <span
                                 className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-rose-400/40"
                                 style={{ animationDelay: '1.3s' }}
                               />
+                              {/* Precision Machined Flywheel & Glowing RPM Arc */}
                               <svg
-                                className="orbit-reverse pointer-events-none absolute -inset-1.5 w-[56px] h-[56px]"
+                                className="orbit-reverse pointer-events-none absolute -inset-1.5 w-[60px] h-[60px]"
                                 viewBox="0 0 60 60"
                                 fill="none"
                               >
+                                <defs>
+                                  <linearGradient id="engineFlywheelGrad" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stopColor="#fef08a" />
+                                    <stop offset="50%" stopColor="#fbbf24" />
+                                    <stop offset="100%" stopColor="#fb7185" />
+                                  </linearGradient>
+                                </defs>
                                 <circle
                                   cx="30"
                                   cy="30"
-                                  r="26"
-                                  stroke="rgba(251, 191, 36, 0.48)"
+                                  r="27"
+                                  stroke="rgba(251, 191, 36, 0.3)"
                                   strokeWidth="1.2"
-                                  strokeDasharray="6 5"
+                                  strokeDasharray="2 3.5"
                                 />
-                                <circle cx="56" cy="30" r="2.2" fill="#fde047" />
-                                <circle cx="4" cy="30" r="1.8" fill="#fb7185" />
+                                <circle
+                                  cx="30"
+                                  cy="30"
+                                  r="27"
+                                  stroke="url(#engineFlywheelGrad)"
+                                  strokeWidth="1.9"
+                                  strokeDasharray="32 140"
+                                  strokeLinecap="round"
+                                />
+                                <circle cx="57" cy="30" r="2" fill="#fde047" />
                               </svg>
 
-                              <div className="relative w-11 h-11 rounded-2xl bg-amber-950/85 border border-amber-300/40 flex items-center justify-center shadow-[0_0_22px_rgba(251,191,36,0.28)] group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                              {/* Turbo Engine Housing with Meshed Twin Gears (8:6 Mechanical Ratio) */}
+                              <div className="engine-housing-hum relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2d1306] via-[#1b0d1e] to-[#0d0814] border border-amber-300/45 flex items-center justify-center shadow-[0_0_24px_rgba(251,191,36,0.3)] group-hover:scale-105 transition-transform duration-300">
                                 <svg
-                                  className="trie-bolt-pulse w-6 h-6"
-                                  viewBox="0 0 28 28"
+                                  className="w-8 h-8 drop-shadow-[0_0_9px_rgba(251,191,36,0.65)]"
+                                  viewBox="0 0 32 32"
                                   fill="none"
                                 >
                                   <defs>
                                     <linearGradient
-                                      id="trieBoltGrad"
-                                      x1="5"
-                                      y1="2"
-                                      x2="23"
-                                      y2="26"
+                                      id="engineGearMainGrad"
+                                      x1="4"
+                                      y1="10"
+                                      x2="22"
+                                      y2="27"
                                       gradientUnits="userSpaceOnUse"
                                     >
                                       <stop offset="0%" stopColor="#fef08a" />
-                                      <stop offset="50%" stopColor="#fbbf24" />
+                                      <stop offset="55%" stopColor="#fbbf24" />
+                                      <stop offset="100%" stopColor="#f97316" />
+                                    </linearGradient>
+                                    <linearGradient
+                                      id="engineGearPinionGrad"
+                                      x1="17"
+                                      y1="4"
+                                      x2="28"
+                                      y2="16"
+                                      gradientUnits="userSpaceOnUse"
+                                    >
+                                      <stop offset="0%" stopColor="#fed7aa" />
+                                      <stop offset="50%" stopColor="#fb923c" />
                                       <stop offset="100%" stopColor="#fb7185" />
                                     </linearGradient>
                                   </defs>
-                                  <path
-                                    d="M15.8 2.8L6.5 15.2h6.8l-1.4 10 9.6-12.6h-6.8l1.1-9.8Z"
-                                    fill="url(#trieBoltGrad)"
-                                    stroke="#fef9c3"
-                                    strokeWidth="1.2"
-                                    strokeLinejoin="round"
-                                  />
+
+                                  {/* Primary 8-Tooth Rotor Gear (Spins CW) */}
+                                  <g className="engine-gear-cw" style={{ transformOrigin: '13px 18.5px' }}>
+                                    <rect x="11.5" y="10.3" width="3" height="16.4" rx="1.15" fill="url(#engineGearMainGrad)" />
+                                    <rect
+                                      x="11.5"
+                                      y="10.3"
+                                      width="3"
+                                      height="16.4"
+                                      rx="1.15"
+                                      fill="url(#engineGearMainGrad)"
+                                      transform="rotate(45 13 18.5)"
+                                    />
+                                    <rect
+                                      x="11.5"
+                                      y="10.3"
+                                      width="3"
+                                      height="16.4"
+                                      rx="1.15"
+                                      fill="url(#engineGearMainGrad)"
+                                      transform="rotate(90 13 18.5)"
+                                    />
+                                    <rect
+                                      x="11.5"
+                                      y="10.3"
+                                      width="3"
+                                      height="16.4"
+                                      rx="1.15"
+                                      fill="url(#engineGearMainGrad)"
+                                      transform="rotate(135 13 18.5)"
+                                    />
+                                    <circle cx="13" cy="18.5" r="6.1" fill="url(#engineGearMainGrad)" />
+                                    <circle cx="13" cy="18.5" r="2.7" fill="#1a0d16" />
+                                    <circle cx="13" cy="18.5" r="1.2" fill="#fef9c3" />
+                                  </g>
+
+                                  {/* Secondary 6-Tooth Interlocking Pinion Gear (Spins CCW at 4/3 RPM) */}
+                                  <g className="engine-gear-ccw" style={{ transformOrigin: '22.6px 10.2px' }}>
+                                    <rect x="21.55" y="4.5" width="2.1" height="11.4" rx="0.9" fill="url(#engineGearPinionGrad)" />
+                                    <rect
+                                      x="21.55"
+                                      y="4.5"
+                                      width="2.1"
+                                      height="11.4"
+                                      rx="0.9"
+                                      fill="url(#engineGearPinionGrad)"
+                                      transform="rotate(60 22.6 10.2)"
+                                    />
+                                    <rect
+                                      x="21.55"
+                                      y="4.5"
+                                      width="2.1"
+                                      height="11.4"
+                                      rx="0.9"
+                                      fill="url(#engineGearPinionGrad)"
+                                      transform="rotate(120 22.6 10.2)"
+                                    />
+                                    <circle cx="22.6" cy="10.2" r="4" fill="url(#engineGearPinionGrad)" />
+                                    <circle cx="22.6" cy="10.2" r="1.65" fill="#1a0d16" />
+                                    <circle cx="22.6" cy="10.2" r="0.75" fill="#fde68a" />
+                                  </g>
                                 </svg>
                               </div>
                             </div>
 
-                            {/* Drifting Velocity Glyphs */}
-                            <div className="relative h-7 w-7 pointer-events-none select-none font-mono font-bold">
-                              <span
-                                className="bedtime-zzz absolute left-0 bottom-0 text-[9px] text-amber-200/90"
-                                style={{ animationDelay: '0.15s' }}
-                              >
-                                ⚡
-                              </span>
-                              <span
-                                className="bedtime-zzz absolute left-2 bottom-2 text-[9px] text-orange-200/90"
-                                style={{ animationDelay: '1.1s' }}
-                              >
-                                O(L)
-                              </span>
-                              <span
-                                className="bedtime-zzz absolute left-3.5 bottom-3 text-[9px] text-rose-200/90"
-                                style={{ animationDelay: '2s' }}
-                              >
-                                ✦
-                              </span>
+                            {/* Live Inline-4 Firing-Order Micro-Pistons (1-3-4-2 Engine Rhythm) */}
+                            <div className="flex items-end gap-1 px-1.5 py-1 rounded-lg bg-black/40 border border-amber-400/25 shadow-[inset_0_0_12px_rgba(251,191,36,0.12)]">
+                              {['0s', '0.36s', '0.18s', '0.54s'].map((delay, idx) => (
+                                <div
+                                  key={idx}
+                                  className="relative w-[5px] h-6 rounded-full bg-amber-950/90 border border-amber-400/25 overflow-hidden flex flex-col justify-end items-center"
+                                >
+                                  <span
+                                    className="engine-spark-fire pointer-events-none absolute top-0.5 inset-x-0 h-[2px] rounded-full bg-yellow-200 shadow-[0_0_6px_#fef08a]"
+                                    style={{ animationDelay: delay }}
+                                  />
+                                  <div
+                                    className="engine-piston flex flex-col items-center w-full"
+                                    style={{ animationDelay: delay }}
+                                  >
+                                    <span className="w-full h-[5px] rounded-[2px] bg-gradient-to-b from-yellow-200 via-amber-400 to-rose-500 shadow-[0_0_6px_rgba(251,191,36,0.85)]" />
+                                    <span className="w-[1.5px] h-2 bg-amber-200/75" />
+                                  </div>
+                                </div>
+                              ))}
                             </div>
                           </div>
 

@@ -882,14 +882,56 @@
   }
 }
 
-@keyframes trie-bolt-pulse {
+@keyframes engine-gear-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes engine-gear-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes engine-piston-pump {
   0%, 100% {
-    transform: translateY(0px) scale(1);
-    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+    transform: translateY(0px);
   }
   50% {
-    transform: translateY(-4px) scale(1.09);
-    filter: drop-shadow(0 0 15px rgba(251, 113, 133, 0.9));
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes engine-spark-fire {
+  0%, 32%, 68%, 100% {
+    opacity: 0.15;
+    transform: scaleX(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.15);
+  }
+}
+
+@keyframes engine-idle-hum {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(0.45px, -0.45px);
+  }
+  50% {
+    transform: translate(-0.45px, 0.35px);
+  }
+  75% {
+    transform: translate(0.35px, 0.45px);
   }
 }
 
@@ -912,8 +954,37 @@
   animation: orbit-reverse 7.5s linear infinite;
 }
 
-.trie-bolt-pulse {
-  animation: trie-bolt-pulse 3.1s ease-in-out infinite;
+.engine-gear-cw {
+  animation: engine-gear-cw 4.2s linear infinite;
+}
+
+.engine-gear-ccw {
+  animation: engine-gear-ccw 3.15s linear infinite;
+}
+
+.engine-piston {
+  animation: engine-piston-pump 0.72s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.engine-spark-fire {
+  animation: engine-spark-fire 0.72s ease-in-out infinite;
+}
+
+.group:hover .engine-gear-cw {
+  animation-duration: 1.2s;
+}
+
+.group:hover .engine-gear-ccw {
+  animation-duration: 0.9s;
+}
+
+.group:hover .engine-piston,
+.group:hover .engine-spark-fire {
+  animation-duration: 0.34s;
+}
+
+.group:hover .engine-housing-hum {
+  animation: engine-idle-hum 0.18s linear infinite;
 }
 
 .google-orbit-spin {
