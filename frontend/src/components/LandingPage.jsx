@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import Lenis from 'lenis';
 import {
   Sparkles,
   Zap,
@@ -24,6 +25,48 @@ export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
   const [showVelloxIntro, setShowVelloxIntro] = useState(true);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+
+  // Butter-smooth weighted inertia scrolling (Lenis) scoped strictly to LandingPage
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.075,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+    });
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Smoothly glide internal anchor links (#features, #architecture, #stack)
+    const handleAnchorClick = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target, {
+          offset: -72,
+          duration: 1.35,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   // Seamless loop:
   // 1) 0s - 3.6s: Custom glowing velloX symbol & name card (replaces YouMotion + crown)
@@ -70,7 +113,7 @@ export default function LandingPage({ onLaunchApp }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#040612] text-slate-100 relative overflow-hidden selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#040612] text-slate-100 relative overflow-x-clip selection:bg-indigo-500 selection:text-white">
       {/* Looped Animated Aurora & Grid Background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="saas-orb-1 absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-indigo-600/25 blur-[130px]" />
