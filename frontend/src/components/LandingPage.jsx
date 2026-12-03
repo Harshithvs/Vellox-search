@@ -16,7 +16,6 @@ import {
   PieChart,
   AudioLines,
   Wifi,
-  BatteryCharging,
 } from 'lucide-react';
 import WhatsNewSection from './WhatsNewSection';
 import ReimagineSection from './ReimagineSection';
@@ -383,7 +382,13 @@ export default function LandingPage({ onLaunchApp }) {
 
                       <div className="flex items-center gap-1.5 text-white/95 drop-shadow">
                         <Wifi className="w-3.5 h-3.5" />
-                        <BatteryCharging className="w-4 h-4 text-emerald-400" />
+                        {/* Authentic iOS Battery Icon (~85% white fill, no number) */}
+                        <div className="flex items-center gap-[1.5px]" aria-label="Battery">
+                          <div className="w-[21px] h-[11px] rounded-[3px] border border-white/55 p-[1.5px] flex items-center">
+                            <div className="h-full w-[85%] rounded-[1.5px] bg-white" />
+                          </div>
+                          <div className="w-[1.5px] h-[4px] rounded-r-full bg-white/55" />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -551,19 +556,6 @@ export default function LandingPage({ onLaunchApp }) {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 py-6 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>velloX • AI Search Engine &amp; Content Intelligence Platform</span>
-          <button
-            onClick={onLaunchApp}
-            className="text-cyan-400 hover:text-cyan-300 font-medium cursor-pointer"
-          >
-            Enter velloX Application →
-          </button>
-        </div>
-      </footer>
     </div>
   );
 }
