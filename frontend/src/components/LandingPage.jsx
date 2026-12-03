@@ -18,7 +18,6 @@ import {
   BatteryCharging,
 } from 'lucide-react';
 import WhatsNewSection from './WhatsNewSection';
-import InteractiveShowcaseSection from './InteractiveShowcaseSection';
 
 export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
@@ -114,9 +113,6 @@ export default function LandingPage({ onLaunchApp }) {
           <nav className="hidden md:flex items-center gap-7 text-sm text-slate-300">
             <a href="#features" className="hover:text-white transition-colors">
               Features
-            </a>
-            <a href="#playground" className="hover:text-white transition-colors">
-              Live Lab
             </a>
             <a href="#architecture" className="hover:text-white transition-colors">
               Architecture
@@ -498,9 +494,6 @@ export default function LandingPage({ onLaunchApp }) {
             </div>
           </div>
         </section>
-
-        {/* Interactive Engine Lab, Live API Explorer & Privacy Guarantees */}
-        <InteractiveShowcaseSection onLaunchApp={onLaunchApp} />
 
         {/* Tech Stack Strip */}
         <section id="stack" className="mt-16 text-center">
