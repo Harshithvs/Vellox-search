@@ -7,7 +7,6 @@ import {
   Cpu,
   Lock,
   ShieldCheck,
-  Moon,
   ArrowRight,
   Sparkles,
   HeartHandshake,
@@ -264,34 +263,102 @@ export default function ReimagineSection({ onLaunchApp }) {
                         </div>
                       </div>
 
-                      {/* Right Visual Card: Bedtime & PIN Parental Gate */}
-                      <div className="rounded-2xl bg-gradient-to-br from-pink-500/15 via-[#1c1029] to-black/40 border border-pink-400/30 p-5 flex flex-col justify-between gap-4">
-                        <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center">
-                            <Moon className="w-5 h-5 text-pink-300" />
+                      {/* Right Visual Card: Dreamy Animated Moon & Starry Sky Bedtime Lock */}
+                      <div className="relative rounded-2xl bg-gradient-to-br from-[#231048] via-[#130b2e] to-[#070818] border border-purple-400/35 p-5 flex flex-col justify-between gap-4 overflow-hidden shadow-[inset_0_0_40px_rgba(168,85,247,0.12)]">
+                        {/* Ambient Night-Sky Moonbeam Glow */}
+                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-amber-300/15 blur-3xl" />
+                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-indigo-500/20 blur-3xl" />
+
+                        {/* Twinkling Night-Sky Stars */}
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-4 right-24 w-1.5 h-1.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]"
+                          style={{ animationDelay: '0s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-11 right-12 w-1 h-1 rounded-full bg-purple-200 shadow-[0_0_6px_#e9d5ff]"
+                          style={{ animationDelay: '0.8s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-16 left-24 w-1 h-1 rounded-full bg-cyan-200 shadow-[0_0_6px_#a5f3fc]"
+                          style={{ animationDelay: '1.5s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute bottom-16 right-8 w-1.5 h-1.5 rounded-full bg-amber-100 shadow-[0_0_8px_#fef3c7]"
+                          style={{ animationDelay: '1.1s' }}
+                        />
+
+                        <div className="relative z-10 flex items-center justify-between">
+                          {/* Floating Luminous Crescent Moon + Orbit Ring + Drifting Zzz */}
+                          <div className="relative flex items-center gap-2">
+                            <div className="relative w-12 h-12 rounded-2xl bg-indigo-950/70 border border-amber-300/30 flex items-center justify-center shadow-[0_0_24px_rgba(251,191,36,0.22)]">
+                              <svg
+                                className="bedtime-moon w-7 h-7 drop-shadow-[0_0_10px_rgba(253,224,71,0.75)]"
+                                viewBox="0 0 32 32"
+                                fill="none"
+                              >
+                                <defs>
+                                  <linearGradient id="moonGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stopColor="#fef08a" />
+                                    <stop offset="55%" stopColor="#fbbf24" />
+                                    <stop offset="100%" stopColor="#f472b6" />
+                                  </linearGradient>
+                                </defs>
+                                <path
+                                  d="M23.5 19.8A10.2 10.2 0 0 1 12.2 8.5c0-1.3.25-2.54.7-3.68A10.8 10.8 0 1 0 27.18 19.1c-1.14.45-2.38.7-3.68.7Z"
+                                  fill="url(#moonGrad)"
+                                />
+                                <circle cx="22.5" cy="8.5" r="1.4" fill="#fef9c3" />
+                              </svg>
+                            </div>
+
+                            {/* Drifting Sleep Glyphs */}
+                            <div className="relative h-8 w-8 pointer-events-none select-none font-display font-bold">
+                              <span
+                                className="bedtime-zzz absolute left-0 bottom-0 text-[10px] text-amber-200/90"
+                                style={{ animationDelay: '0s' }}
+                              >
+                                z
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-2.5 bottom-2 text-xs text-purple-200/90"
+                                style={{ animationDelay: '0.9s' }}
+                              >
+                                Z
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-4 bottom-3.5 text-[10px] text-pink-200/90"
+                                style={{ animationDelay: '1.8s' }}
+                              >
+                                z
+                              </span>
+                            </div>
                           </div>
-                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-400/30 inline-flex items-center gap-1">
-                            <Lock className="w-2.5 h-2.5" />
+
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-300/30 inline-flex items-center gap-1">
+                            <Lock className="w-2.5 h-2.5 text-amber-300" />
                             PIN Gate
                           </span>
                         </div>
 
-                        <div>
+                        <div className="relative z-10">
                           <div className="text-sm font-bold text-white">Bedtime Lock</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">Scheduled screen control</div>
+                          <div className="text-[11px] text-purple-200/70 mt-0.5">
+                            Peaceful night schedule &amp; auto-lock
+                          </div>
                         </div>
 
-                        {/* Sleek 4-Dot PIN Visual */}
-                        <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/40 border border-white/10">
+                        {/* Sleek Luminous 4-Dot PIN Visual */}
+                        <div className="relative z-10 flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/45 border border-purple-300/20 backdrop-blur-md">
                           <div className="flex items-center gap-2">
                             {[0, 1, 2, 3].map((dot) => (
                               <span
                                 key={dot}
-                                className="w-2 h-2 rounded-full bg-pink-400 shadow-[0_0_8px_#f472b6]"
+                                className="w-2 h-2 rounded-full bg-gradient-to-tr from-amber-300 to-pink-400 shadow-[0_0_10px_rgba(251,191,36,0.75)] animate-pulse"
+                                style={{ animationDelay: `${dot * 0.25}s` }}
                               />
                             ))}
                           </div>
-                          <span className="text-[10px] font-mono text-pink-300">Locked</span>
+                          <span className="text-[10px] font-mono text-amber-200">Night Locked</span>
                         </div>
                       </div>
                     </div>
