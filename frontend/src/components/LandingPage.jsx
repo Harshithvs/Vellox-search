@@ -18,6 +18,7 @@ import {
   BatteryCharging,
 } from 'lucide-react';
 import WhatsNewSection from './WhatsNewSection';
+import ReimagineSection from './ReimagineSection';
 
 export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
@@ -379,25 +380,8 @@ export default function LandingPage({ onLaunchApp }) {
         {/* What's New in velloX Carousel Section */}
         <WhatsNewSection onLaunchApp={onLaunchApp} />
 
-        {/* Editorial AI Statement Banner */}
-        <section className="relative mt-20 sm:mt-24 rounded-[2.5rem] overflow-hidden border border-purple-400/25 bg-gradient-to-br from-[#3d1568] via-[#26114d] to-[#11163b] px-6 sm:px-12 py-16 sm:py-24 text-center shadow-[0_25px_80px_rgba(49,17,89,0.45)]">
-          {/* Subtle Ambient Glows */}
-          <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-cyan-400/15 blur-[100px]" />
-
-          <div className="relative z-10 max-w-4xl mx-auto">
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.12]">
-              Reimagine what&apos;s possible with AI
-              <br className="hidden sm:block" /> and{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-purple-200 bg-clip-text text-transparent">
-                intelligent search
-              </span>
-            </h2>
-            <p className="mt-5 text-sm sm:text-base lg:text-lg text-purple-100/85 max-w-2xl mx-auto leading-relaxed">
-              Intelligence in velloX delivers clarity, not just links. Tapped into our 512-D semantic intent router and deterministic O(L) Trie, it makes every connected platform and mode smarter in the process.
-            </p>
-          </div>
-        </section>
+        {/* Interactive Reimagine AI Showcase Section */}
+        <ReimagineSection onLaunchApp={onLaunchApp} />
 
         {/* Bento Grid Features Section */}
         <section id="features" className="mt-24 sm:mt-28">

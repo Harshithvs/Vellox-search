@@ -710,3 +710,13 @@
   animation: saas-vellox-card-rise 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Reimagine Section Pill Tab Auto-Progress Bar */
+@keyframes saas-tab-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.saas-tab-progress {
+  animation: saas-tab-progress 5.5s linear forwards;
+}
+
