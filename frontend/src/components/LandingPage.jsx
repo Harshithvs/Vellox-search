@@ -260,7 +260,7 @@ export default function LandingPage({ onLaunchApp }) {
               velloX unifies deterministic sub-3ms autocomplete, parallel federated search, real-time voice &amp; Lens OCR, and a PIN-protected Kids Portal into one futuristic workspace.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 onClick={onLaunchApp}
                 className="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-base font-semibold bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 text-white shadow-xl shadow-indigo-500/30 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all cursor-pointer"
@@ -269,29 +269,6 @@ export default function LandingPage({ onLaunchApp }) {
                 <span>Launch velloX Now</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
-
-              <a
-                href="#features"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-medium bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 transition-all"
-              >
-                <span>Explore Modules</span>
-              </a>
-            </div>
-
-            {/* Floating Telemetry Pills */}
-            <div className="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3 backdrop-blur-md">
-                <div className="text-lg sm:text-xl font-bold text-cyan-400 font-mono">1–3ms</div>
-                <div className="text-[11px] text-slate-400">Trie Lookup</div>
-              </div>
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3 backdrop-blur-md">
-                <div className="text-lg sm:text-xl font-bold text-indigo-400 font-mono">3x Boost</div>
-                <div className="text-[11px] text-slate-400">History Ranking</div>
-              </div>
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3 backdrop-blur-md">
-                <div className="text-lg sm:text-xl font-bold text-emerald-400 font-mono">Safe Mode</div>
-                <div className="text-[11px] text-slate-400">Kids &amp; Bedtime</div>
-              </div>
             </div>
           </div>
 
