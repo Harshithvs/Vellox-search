@@ -7,8 +7,7 @@ import {
   ShieldCheck,
   Sparkles,
   Zap,
-  Play,
-  Briefcase,
+  Cpu,
   Lock,
   ArrowRight,
   CheckCircle2,
@@ -191,33 +190,39 @@ export default function ReimagineSection({ onLaunchApp }) {
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-3">
-                      <div className="rounded-2xl bg-gradient-to-br from-rose-500/15 to-white/[0.02] border border-white/10 p-4 flex flex-col justify-between gap-3">
+                      <div className="rounded-2xl bg-gradient-to-br from-cyan-500/15 via-[#0e1730] to-white/[0.02] border border-cyan-400/25 p-4 flex flex-col justify-between gap-3">
                         <div className="flex items-center justify-between">
-                          <span className="w-8 h-8 rounded-xl bg-rose-500/20 flex items-center justify-center">
-                            <Play className="w-4 h-4 text-rose-400 fill-rose-400" />
+                          <span className="w-8 h-8 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+                            <Cpu className="w-4 h-4 text-cyan-300" />
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
-                            3x Boost
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">
+                            512-D Vector
                           </span>
                         </div>
                         <div>
-                          <div className="text-sm font-bold text-white">FastAPI Masterclass</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">YouTube Video</div>
+                          <div className="text-sm font-bold text-white">Semantic Intent Router</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">16 Domains • Meaning Match</div>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400" />
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-gradient-to-br from-sky-500/15 to-white/[0.02] border border-white/10 p-4 flex flex-col justify-between gap-3">
+                      <div className="rounded-2xl bg-gradient-to-br from-amber-500/15 via-[#1a1428] to-white/[0.02] border border-amber-400/25 p-4 flex flex-col justify-between gap-3">
                         <div className="flex items-center justify-between">
-                          <span className="w-8 h-8 rounded-xl bg-sky-500/20 flex items-center justify-center">
-                            <Briefcase className="w-4 h-4 text-sky-400" />
+                          <span className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center">
+                            <Zap className="w-4 h-4 text-amber-300" />
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">
-                            98% Match
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
+                            O(L) Time
                           </span>
                         </div>
                         <div>
-                          <div className="text-sm font-bold text-white">Backend Engineer</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">LinkedIn &amp; Jobs</div>
+                          <div className="text-sm font-bold text-white">Prefix Trie Engine</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">3x History Boost • Zero Lag</div>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className="h-full w-[98%] rounded-full bg-gradient-to-r from-amber-400 to-rose-400" />
                         </div>
                       </div>
                     </div>
