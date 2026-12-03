@@ -139,34 +139,34 @@ const UPDATES = [
     ),
   },
   {
-    id: 'federated-flow',
+    id: 'google-direct',
     badge: 'New feature',
-    title: 'Federated Search Matrix in real time',
+    title: 'Direct Google Search in real time',
     description:
-      'Dispatch concurrent queries across YouTube, LinkedIn, Monster, Foundit, and Reels with instant suggestions and live payload inspection.',
+      'Every search redirects straight to official Google with zero shady links, instant Trie autocomplete, and zero-click answers.',
     headerBg: 'bg-gradient-to-br from-[#0e4e63] via-[#0c2b48] to-[#091224]',
     preview: (
       <div className="w-full h-full p-4 flex items-center justify-center">
         <div className="w-full rounded-2xl bg-[#0a0f1d]/95 border border-white/10 shadow-2xl p-3.5 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/25">
-              Asyncio Live
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/25">
+              Google Direct
             </span>
-            <span className="text-[10px] text-slate-400">Parallel</span>
+            <span className="text-[10px] text-sky-300 font-mono">Verified</span>
           </div>
 
           <div className="space-y-2 pt-0.5">
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-slate-300">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span className="truncate">YouTube &amp; Reels video index</span>
+              <span className="truncate">Official google.com redirect</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-200">
               <Circle className="w-4 h-4 text-sky-400/70 flex-shrink-0" />
-              <span className="truncate">LinkedIn &amp; Monster career feed</span>
+              <span className="truncate">Zero virus, popups, or risk</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-200">
               <Circle className="w-4 h-4 text-sky-400/70 flex-shrink-0" />
-              <span className="truncate">Sync Content Inspector JSON</span>
+              <span className="truncate">Instant math &amp; unit answers</span>
             </div>
           </div>
         </div>
