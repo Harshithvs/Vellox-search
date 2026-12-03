@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Search,
   Home,
@@ -51,25 +51,15 @@ const SIDEBAR_ITEMS = [
 
 export default function ReimagineSection({ onLaunchApp }) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-advance every 5.5s (pauses on hover)
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % REIMAGINE_TABS.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [isPaused]);
+  const handleAdvanceNext = () => {
+    setActiveIdx((prev) => (prev + 1) % REIMAGINE_TABS.length);
+  };
 
   const current = REIMAGINE_TABS[activeIdx];
 
   return (
-    <section
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative mt-20 sm:mt-24 rounded-[2.5rem] overflow-hidden border border-purple-400/25 bg-gradient-to-br from-[#3d1568] via-[#26114d] to-[#11163b] px-5 sm:px-10 lg:px-12 py-14 sm:py-20 shadow-[0_25px_80px_rgba(49,17,89,0.45)]"
-    >
+    <section className="relative mt-20 sm:mt-24 rounded-[2.5rem] overflow-hidden border border-purple-400/25 bg-gradient-to-br from-[#3d1568] via-[#26114d] to-[#11163b] px-5 sm:px-10 lg:px-12 py-14 sm:py-20 shadow-[0_25px_80px_rgba(49,17,89,0.45)]">
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-[110px]" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-cyan-400/15 blur-[110px]" />
@@ -120,10 +110,9 @@ export default function ReimagineSection({ onLaunchApp }) {
                 {isActive && (
                   <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
                     <div
-                      key={`${tab.id}-${isPaused ? 'paused' : 'running'}`}
-                      className={`h-full bg-gradient-to-r from-white via-cyan-200 to-cyan-400 rounded-full ${
-                        isPaused ? 'w-full' : 'saas-tab-progress'
-                      }`}
+                      key={tab.id}
+                      onAnimationEnd={handleAdvanceNext}
+                      className="h-full bg-gradient-to-r from-white via-cyan-200 to-cyan-400 rounded-full saas-tab-progress"
                     />
                   </div>
                 )}
