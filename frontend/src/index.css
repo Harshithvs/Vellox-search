@@ -1120,5 +1120,56 @@
   animation-duration: 0.9s;
 }
 
+/* Direct Google Express Redirect Tunnel Animations */
+@keyframes google-packet-zip {
+  0% {
+    left: 22%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.65);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+  }
+  82% {
+    left: 76%;
+    opacity: 1;
+    transform: translateY(-50%) scale(1.15);
+  }
+  100% {
+    left: 82%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.5);
+  }
+}
+
+@keyframes google-chevron-flow {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translateX(-1px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+
+.google-packet-zip {
+  animation: google-packet-zip 1.85s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.google-chevron-flow {
+  animation: google-chevron-flow 1.35s ease-in-out infinite;
+}
+
+.group:hover .google-packet-zip {
+  animation-duration: 0.95s;
+}
+
+.group:hover .google-chevron-flow {
+  animation-duration: 0.65s;
+}
+
+
 
 

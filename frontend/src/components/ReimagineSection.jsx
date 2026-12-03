@@ -47,8 +47,9 @@ const TRIE_STATES = [
 ];
 
 const GOOGLE_STATES = [
-  { badge: 'Official Redirect', status: '✓ Verified' },
-  { badge: '100% Google', status: '✓ Direct TLS' },
+  '✓ Verified',
+  '✓ Direct TLS 1.3',
+  '✓ 0 Detours',
 ];
 
 const GUARDRAIL_STATES = [
@@ -79,7 +80,7 @@ export default function ReimagineSection({ onLaunchApp }) {
   const routerState = ROUTER_STATES[routerClicks % ROUTER_STATES.length];
   const trieState = TRIE_STATES[trieClicks % TRIE_STATES.length];
   const guardrailStatus = GUARDRAIL_STATES[guardrailClicks % GUARDRAIL_STATES.length];
-  const googleState = GOOGLE_STATES[googleClicks % GOOGLE_STATES.length];
+  const googleStatus = GOOGLE_STATES[googleClicks % GOOGLE_STATES.length];
   const shieldState = SHIELD_STATES[shieldClicks % SHIELD_STATES.length];
 
   return (
@@ -897,20 +898,20 @@ export default function ReimagineSection({ onLaunchApp }) {
                           style={{ animationDelay: '1.9s' }}
                         />
 
-                        <div className="relative z-10 flex items-center justify-between">
-                          {/* Spinning 4-Color Google Halo + Floating Google Emblem + Drifting Redirect Glyphs */}
-                          <div className="relative flex items-center gap-2">
-                            <div className="relative w-12 h-12 flex items-center justify-center">
-                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-sky-400/45" />
-                              {/* Spinning 4-Color Google Conic Ring */}
+                        {/* Top Row: Clipped Neon 4-Color Google Emblem + Live Direct Redirect Express Tunnel */}
+                        <div className="relative z-10 flex items-center gap-3">
+                          {/* Crisp Rounded-2xl Frame with Seamless Flowing 4-Color Google Rim */}
+                          <div className="relative w-12 h-12 flex items-center justify-center flex-shrink-0">
+                            <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-sky-400/45" />
+                            <div className="relative w-12 h-12 rounded-2xl p-[2px] overflow-hidden shadow-[0_0_24px_rgba(66,133,244,0.34)] group-hover:scale-105 transition-transform duration-300">
                               <div
-                                className="google-orbit-spin pointer-events-none absolute -inset-[2px] rounded-[1.08rem] opacity-85"
+                                className="google-orbit-spin pointer-events-none absolute -inset-4"
                                 style={{
                                   background:
                                     'conic-gradient(from 0deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4)',
                                 }}
                               />
-                              <div className="relative w-11 h-11 rounded-[0.95rem] bg-[#0b1533] flex items-center justify-center shadow-[0_0_22px_rgba(66,133,244,0.3)] group-hover:scale-110 transition-transform duration-300">
+                              <div className="relative w-full h-full rounded-[0.88rem] bg-[#0b1533] flex items-center justify-center">
                                 <svg className="card-float w-5 h-5" viewBox="0 0 24 24">
                                   <path
                                     fill="#4285F4"
@@ -931,34 +932,60 @@ export default function ReimagineSection({ onLaunchApp }) {
                                 </svg>
                               </div>
                             </div>
-
-                            {/* Drifting Redirect Sparkles */}
-                            <div className="relative h-8 w-7 pointer-events-none select-none font-mono font-bold">
-                              <span
-                                className="bedtime-zzz absolute left-0 bottom-0 text-[10px] text-sky-300/90"
-                                style={{ animationDelay: '0s' }}
-                              >
-                                ↗
-                              </span>
-                              <span
-                                className="bedtime-zzz absolute left-2 bottom-2 text-[9px] text-emerald-300/90"
-                                style={{ animationDelay: '0.95s' }}
-                              >
-                                ✓
-                              </span>
-                              <span
-                                className="bedtime-zzz absolute left-3.5 bottom-3.5 text-[9px] text-amber-200/90"
-                                style={{ animationDelay: '1.85s' }}
-                              >
-                                ✦
-                              </span>
-                            </div>
                           </div>
 
-                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 inline-flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
-                            {googleState.badge}
-                          </span>
+                          {/* Live Direct Optical Redirect Express Tunnel (vX -> Google Verified Node) */}
+                          <div className="relative flex-1 min-w-0 h-11 rounded-xl bg-black/40 border border-sky-400/25 overflow-hidden flex items-center justify-between px-2.5 shadow-[inset_0_0_18px_rgba(59,130,246,0.14)]">
+                            {/* Origin Node: velloX */}
+                            <div className="relative z-10 w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-300/45 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(34,211,238,0.28)]">
+                              <span className="text-[9px] font-black tracking-tight text-cyan-200">vX</span>
+                            </div>
+
+                            {/* Glowing Optical Track + Sequentially Flowing Chevrons */}
+                            <div className="relative flex-1 h-full flex items-center justify-center mx-1.5">
+                              <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-gradient-to-r from-cyan-400/35 via-sky-400/60 to-emerald-400/45" />
+                              <div className="relative z-10 flex items-center gap-1.5 text-[11px] font-bold select-none pointer-events-none">
+                                <span
+                                  className="google-chevron-flow text-[#4285F4]"
+                                  style={{ animationDelay: '0s' }}
+                                >
+                                  ›
+                                </span>
+                                <span
+                                  className="google-chevron-flow text-[#FBBC05]"
+                                  style={{ animationDelay: '0.28s' }}
+                                >
+                                  ›
+                                </span>
+                                <span
+                                  className="google-chevron-flow text-[#34A853]"
+                                  style={{ animationDelay: '0.56s' }}
+                                >
+                                  ›
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Google-Spectrum Light Packets Zipping Directly Across */}
+                            <span
+                              className="google-packet-zip pointer-events-none absolute top-1/2 w-2 h-2 rounded-full bg-[#4285F4] shadow-[0_0_10px_#4285F4]"
+                              style={{ animationDelay: '0s' }}
+                            />
+                            <span
+                              className="google-packet-zip pointer-events-none absolute top-1/2 w-1.5 h-1.5 rounded-full bg-[#FBBC05] shadow-[0_0_8px_#FBBC05]"
+                              style={{ animationDelay: '0.62s' }}
+                            />
+                            <span
+                              className="google-packet-zip pointer-events-none absolute top-1/2 w-2 h-2 rounded-full bg-[#34A853] shadow-[0_0_10px_#34A853]"
+                              style={{ animationDelay: '1.24s' }}
+                            />
+
+                            {/* Verified Direct Destination Node */}
+                            <div className="relative z-10 w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center flex-shrink-0 shadow-[0_0_12px_rgba(52,211,153,0.35)]">
+                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-emerald-300/60" />
+                              <span className="text-[10px] font-bold text-emerald-300">✓</span>
+                            </div>
+                          </div>
                         </div>
 
                         <div className="relative z-10">
@@ -977,7 +1004,7 @@ export default function ReimagineSection({ onLaunchApp }) {
                             <Lock className="w-2.5 h-2.5 text-emerald-400" />
                             https://google.com
                           </span>
-                          <span className="relative text-emerald-300 font-semibold">{googleState.status}</span>
+                          <span className="relative text-emerald-300 font-semibold">{googleStatus}</span>
                         </div>
                       </button>
 
