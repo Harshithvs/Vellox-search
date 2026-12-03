@@ -7,94 +7,37 @@ import {
   ShieldCheck,
   Sparkles,
   Zap,
-  CheckCircle2,
-  ShieldAlert,
+  Play,
+  Briefcase,
+  Lock,
   ArrowRight,
-  Settings,
-  MoreVertical,
+  CheckCircle2,
 } from 'lucide-react';
 
 const REIMAGINE_TABS = [
   {
     id: 'router',
-    title: 'Route queries in milliseconds with 512-D Intent & O(L) Trie',
+    title: 'Instant search with 512-D Intent & Trie',
     badge: 'New',
     sidebarId: 'vellox',
-    windowTitle: 'velloX Intelligence',
-    searchPlaceholder: 'python fastapi async search',
-    userLabel: 'Developer Query',
-    userInitials: 'DV',
-    userBg: 'from-cyan-500 to-blue-600',
-    userPrompt: 'Find async federated search architectures and FastAPI guides:',
-    userBullets: [
-      'Prioritize deterministic O(L) Prefix Trie matches',
-      'Apply 3x History Weight multiplier on recent queries',
-      'Dispatch parallel asyncio.gather across platforms',
-    ],
-    agentName: 'velloX Router',
-    skills: [
-      { label: '512-D Ontological Router', color: 'bg-sky-500/15 text-sky-300 border-sky-400/30' },
-      { label: 'O(L) Prefix Trie • 1.2ms', color: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30' },
-    ],
-    statusText: 'Routing your query across 16 semantic domains & 5 platforms',
-    outputs: [
-      { title: 'FastAPI Asyncio Federated Search Masterclass', tag: 'YouTube • 3x History', tone: 'text-emerald-400' },
-      { title: 'Senior Backend Engineer — Search Systems', tag: 'LinkedIn • Match 98%', tone: 'text-sky-400' },
-    ],
+    windowTitle: 'velloX Search',
+    searchText: 'python fastapi',
   },
   {
     id: 'multimodal',
-    title: 'Speak or scan screenshots using Voice & Lens OCR',
+    title: 'Speak or scan images with Voice & Lens',
     badge: 'New',
     sidebarId: 'voice',
     windowTitle: 'velloX Voice & Lens',
-    searchPlaceholder: 'Listening (10+ Languages) or Drop Image...',
-    userLabel: 'Multimodal Input',
-    userInitials: 'VL',
-    userBg: 'from-purple-500 to-pink-600',
-    userPrompt: 'Captured live voice & dropped screenshot for instant lookup:',
-    userBullets: [
-      'Real-time Web Audio API frequency spectrum waveform',
-      'Client-side Tesseract.js OCR text extraction',
-      'Zero-click math & unit conversion answers',
-    ],
-    agentName: 'velloX Lens',
-    skills: [
-      { label: 'Web Audio AnalyserNode', color: 'bg-purple-500/15 text-purple-300 border-purple-400/30' },
-      { label: 'Tesseract.js OCR Engine', color: 'bg-amber-500/15 text-amber-300 border-amber-400/30' },
-    ],
-    statusText: 'Extracted clean text & synced directly to search bar',
-    outputs: [
-      { title: 'Live Speech Recognized: "React 19 server actions"', tag: 'en-US • Auto', tone: 'text-cyan-400' },
-      { title: 'OCR Extracted Snippet Ready to Search', tag: '99.2% Conf.', tone: 'text-amber-400' },
-    ],
+    searchText: 'Listening • Drop Image',
   },
   {
     id: 'kids',
-    title: 'Protect young learners with Kids Mode & Bedtime Shield',
+    title: 'Safe discovery with Kids & Bedtime Shield',
     badge: 'New',
     sidebarId: 'kids',
-    windowTitle: 'velloX Kids Shield',
-    searchPlaceholder: 'solar system planets for kids',
-    userLabel: 'Kids Portal Guardrail',
-    userInitials: 'KS',
-    userBg: 'from-emerald-500 to-teal-600',
-    userPrompt: 'Validating every child search before any result loads:',
-    userBullets: [
-      'Strict G / TV-Y7 educational & cartoon content filter',
-      'Instant safe alternative suggestions on blocked terms',
-      'PIN-protected exit gate & scheduled bedtime lock',
-    ],
-    agentName: 'velloX Shield',
-    skills: [
-      { label: 'G/TV-Y7 Safety Validator', color: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' },
-      { label: 'PIN Parental & Bedtime Lock', color: 'bg-pink-500/15 text-pink-300 border-pink-400/30' },
-    ],
-    statusText: 'Enforcing child-safe discovery perimeter in real time',
-    outputs: [
-      { title: 'Approved: "Solar System Planets & Space Science"', tag: 'Safe • G/TV-Y7', tone: 'text-emerald-400' },
-      { title: 'Unsafe query intercepted → Safe alternatives shown', tag: 'Blocked', tone: 'text-rose-400', blocked: true },
-    ],
+    windowTitle: 'velloX Kids Portal',
+    searchText: 'space planets for kids',
   },
 ];
 
@@ -110,7 +53,7 @@ export default function ReimagineSection({ onLaunchApp }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-advance through the 3 interactive tabs every 5.5s (pauses on hover)
+  // Auto-advance every 5.5s (pauses on hover)
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
@@ -141,13 +84,13 @@ export default function ReimagineSection({ onLaunchApp }) {
           </span>
         </h2>
         <p className="mt-4 text-sm sm:text-base lg:text-lg text-purple-100/85 max-w-2xl mx-auto leading-relaxed">
-          Intelligence in velloX delivers clarity, not just links. Tapped into our 512-D semantic intent router and deterministic O(L) Trie, it makes every connected platform and mode smarter in the process.
+          Intelligence in velloX delivers clarity, not just links — making every search faster, safer, and smarter.
         </p>
       </div>
 
-      {/* Interactive 2-Column Showcase (Slack-Inspired Pill Tabs + Live App Window) */}
+      {/* Interactive 2-Column Showcase */}
       <div className="relative z-10 grid lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-        {/* Left Column: 3 Interactive Pill Cards with Bottom Progress Indicator */}
+        {/* Left Column: 3 Clean Pill Cards */}
         <div className="lg:col-span-5 space-y-4">
           {REIMAGINE_TABS.map((tab, idx) => {
             const isActive = idx === activeIdx;
@@ -158,7 +101,7 @@ export default function ReimagineSection({ onLaunchApp }) {
                 onClick={() => setActiveIdx(idx)}
                 className={`relative w-full text-left rounded-[1.85rem] px-6 py-5 border transition-all duration-300 overflow-hidden cursor-pointer flex items-center justify-between gap-4 ${
                   isActive
-                    ? 'bg-white/[0.11] border-white/40 shadow-[0_12px_35px_rgba(0,0,0,0.28)] scale-[1.01]'
+                    ? 'bg-white/[0.12] border-white/40 shadow-[0_12px_35px_rgba(0,0,0,0.28)] scale-[1.01]'
                     : 'bg-white/[0.03] border-white/15 hover:bg-white/[0.07] hover:border-white/30'
                 }`}
               >
@@ -174,7 +117,6 @@ export default function ReimagineSection({ onLaunchApp }) {
                   {tab.badge}
                 </span>
 
-                {/* Animated Progress Bar Along Bottom Edge of Active Pill */}
                 {isActive && (
                   <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
                     <div
@@ -190,10 +132,10 @@ export default function ReimagineSection({ onLaunchApp }) {
           })}
         </div>
 
-        {/* Right Column: Interactive macOS velloX App Preview Window */}
+        {/* Right Column: Clean Visual macOS velloX Preview Window */}
         <div className="lg:col-span-7">
           <div className="rounded-3xl bg-[#130b29] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.55)] overflow-hidden">
-            {/* macOS Top Window Chrome */}
+            {/* macOS Top Window Bar */}
             <div className="px-4 py-2.5 bg-[#1c0f3a] border-b border-white/10 flex items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 flex-shrink-0">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
@@ -201,9 +143,9 @@ export default function ReimagineSection({ onLaunchApp }) {
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               </div>
 
-              <div className="flex-1 max-w-sm mx-auto px-3 py-1 rounded-lg bg-white/[0.08] border border-white/10 flex items-center gap-2 text-[11px] text-purple-100/80 font-mono truncate">
+              <div className="flex-1 max-w-xs mx-auto px-3 py-1 rounded-lg bg-white/[0.08] border border-white/10 flex items-center gap-2 text-[11px] text-purple-100/80 font-mono truncate">
                 <Search className="w-3 h-3 text-cyan-300 flex-shrink-0" />
-                <span className="truncate">{current.searchPlaceholder}</span>
+                <span className="truncate">{current.searchText}</span>
               </div>
 
               <img
@@ -213,10 +155,10 @@ export default function ReimagineSection({ onLaunchApp }) {
               />
             </div>
 
-            {/* Inner Workspace Split: Mini Left Sidebar + Main Live Canvas */}
-            <div className="flex min-h-[340px]">
+            {/* Inner Workspace Split */}
+            <div className="flex min-h-[320px]">
               {/* Interactive Mini Sidebar */}
-              <div className="w-14 sm:w-16 bg-[#170c31] border-r border-white/10 py-3 flex flex-col items-center gap-2.5 flex-shrink-0">
+              <div className="w-14 sm:w-16 bg-[#170c31] border-r border-white/10 py-3.5 flex flex-col items-center gap-2.5 flex-shrink-0">
                 {SIDEBAR_ITEMS.map((item) => {
                   const Icon = item.icon;
                   const isHighlighted = current.sidebarId === item.id;
@@ -227,8 +169,8 @@ export default function ReimagineSection({ onLaunchApp }) {
                       onClick={() => setActiveIdx(item.tabIdx)}
                       className={`w-11 py-1.5 rounded-xl flex flex-col items-center gap-1 transition-all cursor-pointer ${
                         isHighlighted
-                          ? 'bg-purple-500/30 text-white ring-1 ring-purple-300/40'
-                          : 'text-purple-200/60 hover:text-white hover:bg-white/[0.06]'
+                          ? 'bg-purple-500/35 text-white ring-1 ring-purple-300/40'
+                          : 'text-purple-200/55 hover:text-white hover:bg-white/[0.06]'
                       }`}
                       title={item.label}
                     >
@@ -239,106 +181,160 @@ export default function ReimagineSection({ onLaunchApp }) {
                 })}
               </div>
 
-              {/* Crisp Interactive Content Canvas */}
+              {/* Clean Visual Canvas (Minimal Text, Rich UI) */}
               <div
                 key={current.id}
-                className="flex-1 bg-[#0b1022] p-4 sm:p-5 flex flex-col justify-between saas-reel-enter min-w-0"
+                className="flex-1 bg-[#0a0e1f] p-5 sm:p-6 flex flex-col justify-between saas-reel-enter min-w-0"
               >
-                <div>
-                  {/* Inner App Header */}
-                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                    <div className="flex items-center gap-2">
-                      <img
-                        src="/vellox-logo.png"
-                        alt="velloX"
-                        className="w-5 h-5 rounded object-cover"
-                      />
-                      <span className="font-display font-bold text-sm text-white">
-                        {current.windowTitle}
+                {/* SCENE 1: 512-D Intent & Trie Visual */}
+                {current.id === 'router' && (
+                  <div className="my-auto space-y-4">
+                    <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/[0.05] border border-cyan-400/35 shadow-lg">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Search className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                        <span className="text-sm font-medium text-white truncate">
+                          python fastapi search
+                        </span>
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-mono font-semibold flex-shrink-0">
+                        1.2 ms
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 text-slate-400">
-                      <Settings className="w-3.5 h-3.5" />
-                      <MoreVertical className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
 
-                  {/* Simulated User Request Row */}
-                  <div className="flex items-start gap-3 mb-4">
-                    <div
-                      className={`w-8 h-8 rounded-lg bg-gradient-to-br ${current.userBg} flex items-center justify-center text-[11px] font-bold text-white flex-shrink-0 shadow`}
-                    >
-                      {current.userInitials}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold text-white mb-0.5">{current.userLabel}</div>
-                      <p className="text-xs text-slate-300 mb-2">{current.userPrompt}</p>
-                      <ul className="space-y-1 text-[11px] text-slate-400">
-                        {current.userBullets.map((b) => (
-                          <li key={b} className="flex items-center gap-1.5">
-                            <span className="w-1 h-1 rounded-full bg-cyan-400 flex-shrink-0" />
-                            <span className="truncate">{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Simulated velloX Agent Action Row */}
-                  <div className="flex items-start gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-cyan-400/30 flex items-center justify-center flex-shrink-0">
-                      <Zap className="w-4 h-4 text-cyan-400" />
-                    </div>
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold text-white mr-1">{current.agentName}</span>
-                        {current.skills.map((skill) => (
-                          <span
-                            key={skill.label}
-                            className={`px-2 py-0.5 rounded-md text-[10px] font-mono border ${skill.color}`}
-                          >
-                            {skill.label}
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <div className="rounded-2xl bg-gradient-to-br from-rose-500/15 to-white/[0.02] border border-white/10 p-4 flex flex-col justify-between gap-3">
+                        <div className="flex items-center justify-between">
+                          <span className="w-8 h-8 rounded-xl bg-rose-500/20 flex items-center justify-center">
+                            <Play className="w-4 h-4 text-rose-400 fill-rose-400" />
                           </span>
-                        ))}
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
+                            3x Boost
+                          </span>
+                        </div>
+                        <div>
+                          <div className="text-sm font-bold text-white">FastAPI Masterclass</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">YouTube Video</div>
+                        </div>
                       </div>
-                      <p className="text-[11px] text-slate-400">{current.statusText}</p>
 
-                      {/* Live Output Preview Cards */}
-                      <div className="space-y-1.5 pt-1">
-                        {current.outputs.map((out) => (
-                          <div
-                            key={out.title}
-                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-black/35 border border-white/5"
-                          >
-                            <div className="flex items-center gap-2 min-w-0">
-                              {out.blocked ? (
-                                <ShieldAlert className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />
-                              ) : (
-                                <CheckCircle2 className={`w-3.5 h-3.5 flex-shrink-0 ${out.tone}`} />
-                              )}
-                              <span className="text-[11px] text-slate-200 truncate">{out.title}</span>
-                            </div>
-                            <span className="text-[10px] font-mono text-slate-400 flex-shrink-0">
-                              {out.tag}
-                            </span>
-                          </div>
-                        ))}
+                      <div className="rounded-2xl bg-gradient-to-br from-sky-500/15 to-white/[0.02] border border-white/10 p-4 flex flex-col justify-between gap-3">
+                        <div className="flex items-center justify-between">
+                          <span className="w-8 h-8 rounded-xl bg-sky-500/20 flex items-center justify-center">
+                            <Briefcase className="w-4 h-4 text-sky-400" />
+                          </span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">
+                            98% Match
+                          </span>
+                        </div>
+                        <div>
+                          <div className="text-sm font-bold text-white">Backend Engineer</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">LinkedIn &amp; Jobs</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-xs text-cyan-300/90 font-mono">
+                      <Zap className="w-3.5 h-3.5 text-amber-400" />
+                      <span>512-D Intent Router Active</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* SCENE 2: Voice Waveform & Lens OCR Visual */}
+                {current.id === 'multimodal' && (
+                  <div className="my-auto grid sm:grid-cols-2 gap-4">
+                    <div className="rounded-2xl bg-gradient-to-br from-indigo-500/15 via-[#0e1530] to-black/40 border border-indigo-400/30 p-5 flex flex-col items-center justify-center text-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center">
+                        <Mic className="w-5 h-5 text-cyan-300" />
+                      </div>
+                      <div className="flex items-center justify-center gap-1.5 h-10">
+                        {['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#4285F4', '#EA4335', '#FBBC05'].map(
+                          (c, idx) => (
+                            <span
+                              key={idx}
+                              className="w-1.5 h-8 rounded-full saas-wave-bar"
+                              style={{
+                                backgroundColor: c,
+                                animationDelay: `${idx * 0.11}s`,
+                              }}
+                            />
+                          )
+                        )}
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-white">velloX Voice</div>
+                        <div className="text-[11px] text-cyan-300 font-mono">10+ Languages</div>
+                      </div>
+                    </div>
+
+                    <div className="relative rounded-2xl bg-gradient-to-br from-amber-500/15 via-[#181326] to-black/40 border border-amber-400/30 p-5 overflow-hidden flex flex-col items-center justify-center text-center gap-3">
+                      <div className="saas-scan-line absolute inset-x-4 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_10px_#fbbf24]" />
+                      <div className="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center">
+                        <Camera className="w-5 h-5 text-amber-300" />
+                      </div>
+                      <div className="w-28 space-y-1.5 opacity-80">
+                        <div className="h-2 rounded-full bg-white/25 w-full" />
+                        <div className="h-2 rounded-full bg-white/15 w-3/4 mx-auto" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-white">velloX Lens</div>
+                        <div className="text-[11px] text-amber-300 font-mono">Instant OCR Scan</div>
                       </div>
                     </div>
                   </div>
-                </div>
+                )}
 
-                {/* Bottom Action Footer */}
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-slate-400">
-                    {isPaused ? 'Paused on hover • Click any pill to explore' : 'Auto-cycling live preview'}
-                  </span>
+                {/* SCENE 3: Kids Mode & Bedtime Shield Visual */}
+                {current.id === 'kids' && (
+                  <div className="my-auto space-y-4">
+                    <div className="rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-cyan-500/10 border border-emerald-400/35 p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-500/25 flex items-center justify-center">
+                          <ShieldCheck className="w-5 h-5 text-emerald-300" />
+                        </div>
+                        <div>
+                          <div className="text-sm font-bold text-white">Kids Safe Shield</div>
+                          <div className="text-[11px] text-emerald-300 font-mono">G / TV-Y7 Verified</div>
+                        </div>
+                      </div>
+                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5 text-center">
+                      {[
+                        { emoji: '🚀', label: 'Space' },
+                        { emoji: '🦕', label: 'Dinosaurs' },
+                        { emoji: '🎨', label: 'Cartoons' },
+                      ].map((tile) => (
+                        <div
+                          key={tile.label}
+                          className="rounded-2xl bg-white/[0.04] border border-white/10 py-3.5 px-2 hover:border-emerald-400/40 transition-colors"
+                        >
+                          <div className="text-2xl mb-1">{tile.emoji}</div>
+                          <div className="text-xs font-semibold text-white">{tile.label}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+                      <span className="inline-flex items-center gap-2 text-slate-300">
+                        <Lock className="w-3.5 h-3.5 text-pink-400" />
+                        <span>Bedtime Lock</span>
+                      </span>
+                      <span className="font-mono text-[11px] text-pink-300">PIN Protected</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Minimal Action Footer */}
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-[11px] font-mono text-slate-400">{current.windowTitle}</span>
                   <button
                     type="button"
                     onClick={onLaunchApp}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer"
                   >
-                    <span>Try Live in velloX</span>
+                    <span>Try Live</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
