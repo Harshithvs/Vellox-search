@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
 import {
   Search,
-  Home,
   Mic,
   Camera,
-  ShieldCheck,
-  Sparkles,
   Zap,
   Cpu,
   Lock,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 
 const REIMAGINE_TABS = [
@@ -18,7 +14,6 @@ const REIMAGINE_TABS = [
     id: 'router',
     title: 'Instant search with 512-D Intent & Trie',
     badge: 'New',
-    sidebarId: 'vellox',
     windowTitle: 'velloX Search',
     searchText: 'python fastapi',
   },
@@ -26,7 +21,6 @@ const REIMAGINE_TABS = [
     id: 'multimodal',
     title: 'Speak or scan images with Voice & Lens',
     badge: 'New',
-    sidebarId: 'voice',
     windowTitle: 'velloX Voice & Lens',
     searchText: 'Listening • Drop Image',
   },
@@ -34,18 +28,9 @@ const REIMAGINE_TABS = [
     id: 'kids',
     title: 'Safe discovery with Kids & Bedtime Shield',
     badge: 'New',
-    sidebarId: 'kids',
     windowTitle: 'velloX Kids Portal',
     searchText: 'space planets for kids',
   },
-];
-
-const SIDEBAR_ITEMS = [
-  { id: 'vellox', label: 'velloX', icon: Sparkles, tabIdx: 0 },
-  { id: 'home', label: 'Home', icon: Home, tabIdx: 0 },
-  { id: 'voice', label: 'Voice', icon: Mic, tabIdx: 1 },
-  { id: 'lens', label: 'Lens', icon: Camera, tabIdx: 1 },
-  { id: 'kids', label: 'Kids', icon: ShieldCheck, tabIdx: 2 },
 ];
 
 export default function ReimagineSection({ onLaunchApp }) {
@@ -143,36 +128,11 @@ export default function ReimagineSection({ onLaunchApp }) {
               />
             </div>
 
-            {/* Inner Workspace Split */}
-            <div className="flex min-h-[320px]">
-              {/* Interactive Mini Sidebar */}
-              <div className="w-14 sm:w-16 bg-[#170c31] border-r border-white/10 py-3.5 flex flex-col items-center gap-2.5 flex-shrink-0">
-                {SIDEBAR_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const isHighlighted = current.sidebarId === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveIdx(item.tabIdx)}
-                      className={`w-11 py-1.5 rounded-xl flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                        isHighlighted
-                          ? 'bg-purple-500/35 text-white ring-1 ring-purple-300/40'
-                          : 'text-purple-200/55 hover:text-white hover:bg-white/[0.06]'
-                      }`}
-                      title={item.label}
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span className="text-[9px] font-medium leading-none">{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Clean Visual Canvas (Minimal Text, Rich UI) */}
+            {/* Clean Full-Width Visual Canvas */}
+            <div className="min-h-[300px] bg-[#0a0e1f]">
               <div
                 key={current.id}
-                className="flex-1 bg-[#0a0e1f] p-5 sm:p-6 flex flex-col justify-between saas-reel-enter min-w-0"
+                className="min-h-[300px] p-6 sm:p-7 flex flex-col justify-between saas-reel-enter"
               >
                 {/* SCENE 1: 512-D Intent & Trie Visual */}
                 {current.id === 'router' && (
@@ -281,37 +241,25 @@ export default function ReimagineSection({ onLaunchApp }) {
                 {/* SCENE 3: Kids Mode & Bedtime Shield Visual */}
                 {current.id === 'kids' && (
                   <div className="my-auto space-y-4">
-                    <div className="rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-cyan-500/10 border border-emerald-400/35 p-4 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/25 flex items-center justify-center">
-                          <ShieldCheck className="w-5 h-5 text-emerald-300" />
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-white">Kids Safe Shield</div>
-                          <div className="text-[11px] text-emerald-300 font-mono">G / TV-Y7 Verified</div>
-                        </div>
-                      </div>
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2.5 text-center">
+                    <div className="grid grid-cols-3 gap-3 text-center">
                       {[
-                        { emoji: '🚀', label: 'Space' },
-                        { emoji: '🦕', label: 'Dinosaurs' },
-                        { emoji: '🎨', label: 'Cartoons' },
+                        { emoji: '🚀', label: 'Space', sub: 'Planets & Stars' },
+                        { emoji: '🦕', label: 'Dinosaurs', sub: 'Fun Science' },
+                        { emoji: '🎨', label: 'Cartoons', sub: 'Safe Shows' },
                       ].map((tile) => (
                         <div
                           key={tile.label}
-                          className="rounded-2xl bg-white/[0.04] border border-white/10 py-3.5 px-2 hover:border-emerald-400/40 transition-colors"
+                          className="rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 py-5 px-3 hover:border-emerald-400/40 transition-colors"
                         >
-                          <div className="text-2xl mb-1">{tile.emoji}</div>
-                          <div className="text-xs font-semibold text-white">{tile.label}</div>
+                          <div className="text-3xl mb-2">{tile.emoji}</div>
+                          <div className="text-sm font-bold text-white">{tile.label}</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">{tile.sub}</div>
                         </div>
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
-                      <span className="inline-flex items-center gap-2 text-slate-300">
+                    <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-xs">
+                      <span className="inline-flex items-center gap-2 text-slate-200 font-medium">
                         <Lock className="w-3.5 h-3.5 text-pink-400" />
                         <span>Bedtime Lock</span>
                       </span>
