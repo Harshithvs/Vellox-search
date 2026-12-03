@@ -245,10 +245,10 @@ export default function LandingPage({ onLaunchApp }) {
       </header>
 
       {/* Hero Section: SaaS Opener Looped */}
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-24">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-24">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center lg:items-start">
           {/* Left Column: Kinetic SaaS Copy */}
-          <div className="lg:col-span-6 text-center lg:text-left">
+          <div className="lg:col-span-6 text-center lg:text-left lg:pt-12">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5">
               Search Smarter.{' '}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent saas-gradient-text">
