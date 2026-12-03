@@ -66,9 +66,9 @@ export default function ReimagineSection({ onLaunchApp }) {
       </div>
 
       {/* Interactive 2-Column Showcase */}
-      <div className="relative z-10 grid lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-        {/* Left Column: 3 Clean Pill Cards */}
-        <div className="lg:col-span-5 space-y-4">
+      <div className="relative z-10 grid lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+        {/* Left Column: 4 Clean Pill Cards */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
           {REIMAGINE_TABS.map((tab, idx) => {
             const isActive = idx === activeIdx;
             return (
@@ -108,15 +108,15 @@ export default function ReimagineSection({ onLaunchApp }) {
           })}
         </div>
 
-        {/* Right Column: Clean Visual macOS velloX Preview Window */}
-        <div className="lg:col-span-7">
-          <div className="rounded-3xl bg-[#130b29] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.55)] overflow-hidden">
+        {/* Right Column: Clean Visual macOS velloX Preview Window (Matches Full Height of Left Column) */}
+        <div className="lg:col-span-7 flex">
+          <div className="w-full h-full flex flex-col rounded-3xl bg-[#130b29] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.55)] overflow-hidden">
             {/* macOS Top Window Bar */}
-            <div className="px-4 py-2.5 bg-[#1c0f3a] border-b border-white/10 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 flex-shrink-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+            <div className="px-5 py-3 bg-[#1c0f3a] border-b border-white/10 flex items-center justify-between gap-3 flex-shrink-0">
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <span className="w-3 h-3 rounded-full bg-rose-500" />
+                <span className="w-3 h-3 rounded-full bg-amber-400" />
+                <span className="w-3 h-3 rounded-full bg-emerald-400" />
               </div>
 
               <img
@@ -126,11 +126,11 @@ export default function ReimagineSection({ onLaunchApp }) {
               />
             </div>
 
-            {/* Clean Full-Width Visual Canvas */}
-            <div className="min-h-[300px] bg-[#0a0e1f]">
+            {/* Clean Full-Height Visual Canvas */}
+            <div className="flex-1 flex flex-col min-h-[380px] bg-[#0a0e1f]">
               <div
                 key={current.id}
-                className="min-h-[300px] p-6 sm:p-7 flex flex-col justify-between saas-reel-enter"
+                className="flex-1 p-7 sm:p-8 flex flex-col justify-between saas-reel-enter"
               >
                 {/* SCENE 1: 512-D Intent & Trie Visual */}
                 {current.id === 'router' && (
