@@ -160,33 +160,17 @@ export default function LandingPage({ onLaunchApp }) {
         />
       </div>
 
-      {/* Top Glass Navbar with Centered Gen-Z Kinetic velloX Brand */}
+      {/* Top Glass Navbar: Spinning Holographic Emblem on Left, Centered Gen-Z Kinetic velloX Wordmark */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#040612]/75 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 grid grid-cols-3 items-center">
-          {/* Left Spacer (keeps velloX dead-center) */}
-          <div />
-
-          {/* Center Gen-Z Kinetic Interactive velloX Brand */}
-          <div className="flex justify-center">
+          {/* Left: Spinning Neon Holographic vX Emblem (Same Design & Animations) */}
+          <div className="flex items-center justify-start">
             <button
               type="button"
-              key={brandPopKey}
               onClick={handleBrandClick}
-              onMouseMove={handleBrandMouseMove}
-              onMouseLeave={handleBrandMouseLeave}
-              style={{
-                transform: `translate3d(${brandMagnet.x}px, ${brandMagnet.y}px, 0) rotate(${brandMagnet.rot}deg)`,
-                transition:
-                  brandMagnet.x === 0 && brandMagnet.y === 0
-                    ? 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)'
-                    : 'transform 0.08s ease-out',
-              }}
-              className={`group relative inline-flex items-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/45 shadow-[0_0_30px_rgba(99,102,241,0.18)] hover:shadow-[0_0_45px_rgba(34,211,238,0.35)] cursor-pointer select-none ${
-                brandPopKey > 0 ? 'genz-click-pop' : ''
-              }`}
+              className="group relative inline-flex items-center justify-center p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/45 shadow-[0_0_28px_rgba(99,102,241,0.2)] hover:shadow-[0_0_40px_rgba(34,211,238,0.4)] transition-all duration-300 cursor-pointer select-none"
               title="velloX"
             >
-              {/* Spinning Neon Holographic Ring Behind Emblem */}
               <div className="relative flex-shrink-0">
                 <div
                   className="genz-halo-spin absolute -inset-1 rounded-full opacity-85 group-hover:opacity-100 blur-[2px]"
@@ -201,7 +185,29 @@ export default function LandingPage({ onLaunchApp }) {
                   className="relative w-11 h-11 rounded-full object-cover ring-2 ring-[#040612] group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300"
                 />
               </div>
+            </button>
+          </div>
 
+          {/* Center: Gen-Z Kinetic Interactive velloX Wordmark */}
+          <div className="flex justify-center">
+            <button
+              type="button"
+              key={brandPopKey}
+              onClick={handleBrandClick}
+              onMouseMove={handleBrandMouseMove}
+              onMouseLeave={handleBrandMouseLeave}
+              style={{
+                transform: `translate3d(${brandMagnet.x}px, ${brandMagnet.y}px, 0) rotate(${brandMagnet.rot}deg)`,
+                transition:
+                  brandMagnet.x === 0 && brandMagnet.y === 0
+                    ? 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                    : 'transform 0.08s ease-out',
+              }}
+              className={`group relative inline-flex items-center px-6 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/45 shadow-[0_0_30px_rgba(99,102,241,0.18)] hover:shadow-[0_0_45px_rgba(34,211,238,0.35)] cursor-pointer select-none ${
+                brandPopKey > 0 ? 'genz-click-pop' : ''
+              }`}
+              title="velloX"
+            >
               {/* Per-Letter Bouncing Neon Gen-Z Wordmark */}
               <span className="font-display font-black text-3xl sm:text-4xl tracking-tight leading-none flex items-baseline">
                 {VELLOX_LETTERS.map((item, idx) => (
