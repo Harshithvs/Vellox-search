@@ -122,14 +122,6 @@ export default function LandingPage({ onLaunchApp }) {
               Tech Stack
             </a>
           </nav>
-
-          <button
-            onClick={onLaunchApp}
-            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/30 hover:shadow-cyan-500/40 hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer"
-          >
-            <span>Launch App</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </button>
         </div>
       </header>
 
@@ -455,22 +447,13 @@ export default function LandingPage({ onLaunchApp }) {
         {/* Architecture Flow Strip */}
         <section id="architecture" className="mt-24">
           <div className="rounded-3xl bg-gradient-to-br from-indigo-950/50 via-[#0a0e24] to-cyan-950/40 border border-white/10 p-7 sm:p-10">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-indigo-300">
-                  System Pipeline
-                </span>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-                  End-to-End Request Architecture
-                </h2>
-              </div>
-              <button
-                onClick={onLaunchApp}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-cyan-50 transition-colors cursor-pointer self-start"
-              >
-                <span>Open Live Workspace</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div className="mb-8">
+              <span className="text-xs font-mono uppercase tracking-widest text-indigo-300">
+                System Pipeline
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1">
+                End-to-End Request Architecture
+              </h2>
             </div>
 
             <div className="grid sm:grid-cols-4 gap-4">

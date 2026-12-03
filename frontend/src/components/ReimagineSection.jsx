@@ -369,18 +369,6 @@ export default function ReimagineSection({ onLaunchApp }) {
                     </div>
                   </div>
                 )}
-
-                {/* Minimal Action Footer */}
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={onLaunchApp}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer"
-                  >
-                    <span>Try Live</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
               </div>
             </div>
           </div>
