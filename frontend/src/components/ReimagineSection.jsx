@@ -6,6 +6,8 @@ import {
   Zap,
   Cpu,
   Lock,
+  ShieldCheck,
+  Moon,
   ArrowRight,
 } from 'lucide-react';
 
@@ -241,29 +243,64 @@ export default function ReimagineSection({ onLaunchApp }) {
                 {/* SCENE 3: Kids Mode & Bedtime Shield Visual */}
                 {current.id === 'kids' && (
                   <div className="my-auto space-y-4">
-                    <div className="grid grid-cols-3 gap-3 text-center">
-                      {[
-                        { emoji: '🚀', label: 'Space', sub: 'Planets & Stars' },
-                        { emoji: '🦕', label: 'Dinosaurs', sub: 'Fun Science' },
-                        { emoji: '🎨', label: 'Cartoons', sub: 'Safe Shows' },
-                      ].map((tile) => (
-                        <div
-                          key={tile.label}
-                          className="rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 py-5 px-3 hover:border-emerald-400/40 transition-colors"
-                        >
-                          <div className="text-3xl mb-2">{tile.emoji}</div>
-                          <div className="text-sm font-bold text-white">{tile.label}</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">{tile.sub}</div>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      {/* Left Visual Card: Smart Guardrail Filter */}
+                      <div className="rounded-2xl bg-gradient-to-br from-emerald-500/15 via-[#0b1f22] to-black/40 border border-emerald-400/30 p-5 flex flex-col justify-between gap-4">
+                        <div className="flex items-center justify-between">
+                          <div className="relative w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center">
+                            <span className="absolute inset-0 rounded-2xl bg-emerald-400/20 animate-ping" />
+                            <ShieldCheck className="relative w-5 h-5 text-emerald-300" />
+                          </div>
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            G / TV-Y7
+                          </span>
                         </div>
-                      ))}
-                    </div>
 
-                    <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-xs">
-                      <span className="inline-flex items-center gap-2 text-slate-200 font-medium">
-                        <Lock className="w-3.5 h-3.5 text-pink-400" />
-                        <span>Bedtime Lock</span>
-                      </span>
-                      <span className="font-mono text-[11px] text-pink-300">PIN Protected</span>
+                        <div>
+                          <div className="text-sm font-bold text-white">Smart Guardrail Filter</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">Real-time query screening</div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <span className="flex-1 text-center py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-mono text-emerald-300">
+                            ✓ Safe Allowed
+                          </span>
+                          <span className="flex-1 text-center py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[10px] font-mono text-rose-300">
+                            ✕ Unsafe Cut
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Right Visual Card: Bedtime & PIN Parental Gate */}
+                      <div className="rounded-2xl bg-gradient-to-br from-pink-500/15 via-[#1c1029] to-black/40 border border-pink-400/30 p-5 flex flex-col justify-between gap-4">
+                        <div className="flex items-center justify-between">
+                          <div className="w-11 h-11 rounded-2xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center">
+                            <Moon className="w-5 h-5 text-pink-300" />
+                          </div>
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-400/30 inline-flex items-center gap-1">
+                            <Lock className="w-2.5 h-2.5" />
+                            PIN Gate
+                          </span>
+                        </div>
+
+                        <div>
+                          <div className="text-sm font-bold text-white">Bedtime Lock</div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">Scheduled screen control</div>
+                        </div>
+
+                        {/* Sleek 4-Dot PIN Visual */}
+                        <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/40 border border-white/10">
+                          <div className="flex items-center gap-2">
+                            {[0, 1, 2, 3].map((dot) => (
+                              <span
+                                key={dot}
+                                className="w-2 h-2 rounded-full bg-pink-400 shadow-[0_0_8px_#f472b6]"
+                              />
+                            ))}
+                          </div>
+                          <span className="text-[10px] font-mono text-pink-300">Locked</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
