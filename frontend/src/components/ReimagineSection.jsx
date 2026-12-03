@@ -4,7 +4,6 @@ import {
   Mic,
   Camera,
   Zap,
-  Cpu,
   Lock,
   ShieldCheck,
   ArrowRight,
@@ -35,14 +34,45 @@ const REIMAGINE_TABS = [
   },
 ];
 
+const ROUTER_STATES = [
+  { badge: '512-D Vector', subtitle: '16 Domains • Meaning Match', barWidth: '94%' },
+  { badge: '98% Match', subtitle: 'Code & AI • Vector Locked', barWidth: '98%' },
+  { badge: '16 Domains', subtitle: 'Zero-Noise Intent Routing', barWidth: '96%' },
+];
+
+const TRIE_STATES = [
+  { badge: 'O(L) Time', subtitle: '3x History Boost • Zero Lag', barWidth: '98%' },
+  { badge: '0.8 ms Hit', subtitle: 'Instant Prefix Autocomplete', barWidth: '100%' },
+  { badge: '3x Boosted', subtitle: 'Personal History Priority', barWidth: '96%' },
+];
+
+const GOOGLE_STATES = [
+  { badge: 'Official Redirect', status: '✓ Verified' },
+  { badge: '100% Google', status: '✓ Direct TLS' },
+];
+
+const SHIELD_STATES = [
+  { badge: '0% Risk', subtitle: 'No shady popups, downloads, or data corruption — ever' },
+  { badge: '✓ 0 Threats', subtitle: 'Clean browser-only search — zero malware risk' },
+  { badge: '100% Safe', subtitle: 'No shady popups, downloads, or data corruption — ever' },
+];
+
 export default function ReimagineSection({ onLaunchApp }) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [routerClicks, setRouterClicks] = useState(0);
+  const [trieClicks, setTrieClicks] = useState(0);
+  const [googleClicks, setGoogleClicks] = useState(0);
+  const [shieldClicks, setShieldClicks] = useState(0);
 
   const handleAdvanceNext = () => {
     setActiveIdx((prev) => (prev + 1) % REIMAGINE_TABS.length);
   };
 
   const current = REIMAGINE_TABS[activeIdx];
+  const routerState = ROUTER_STATES[routerClicks % ROUTER_STATES.length];
+  const trieState = TRIE_STATES[trieClicks % TRIE_STATES.length];
+  const googleState = GOOGLE_STATES[googleClicks % GOOGLE_STATES.length];
+  const shieldState = SHIELD_STATES[shieldClicks % SHIELD_STATES.length];
 
   return (
     <section className="relative mt-20 sm:mt-24 rounded-[2.5rem] overflow-hidden border border-purple-400/25 bg-gradient-to-br from-[#3d1568] via-[#26114d] to-[#11163b] px-5 sm:px-10 lg:px-12 py-14 sm:py-20 shadow-[0_25px_80px_rgba(49,17,89,0.45)]">
@@ -146,42 +176,288 @@ export default function ReimagineSection({ onLaunchApp }) {
                       </span>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      <div className="rounded-2xl bg-gradient-to-br from-cyan-500/15 via-[#0e1730] to-white/[0.02] border border-cyan-400/25 p-4 flex flex-col justify-between gap-3">
-                        <div className="flex items-center justify-between">
-                          <span className="w-8 h-8 rounded-xl bg-cyan-500/20 flex items-center justify-center">
-                            <Cpu className="w-4 h-4 text-cyan-300" />
-                          </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">
-                            512-D Vector
-                          </span>
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-white">Semantic Intent Router</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">16 Domains • Meaning Match</div>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                          <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400" />
-                        </div>
-                      </div>
+                    <div className="grid sm:grid-cols-2 gap-3.5">
+                      {/* Left Card: Interactive 512-D Neural Vector Constellation */}
+                      <button
+                        type="button"
+                        onClick={() => setRouterClicks((c) => c + 1)}
+                        className="group relative w-full text-left rounded-2xl bg-gradient-to-br from-[#072a40] via-[#0a1636] to-[#050817] border border-cyan-400/35 hover:border-cyan-300/75 p-4 flex flex-col justify-between gap-3.5 overflow-hidden shadow-[inset_0_0_40px_rgba(34,211,238,0.12)] hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(34,211,238,0.22)] active:scale-[0.985] transition-all duration-300 cursor-pointer"
+                      >
+                        {/* Ambient Cyan & Indigo Neural Auras */}
+                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-cyan-400/15 blur-3xl group-hover:bg-cyan-400/25 transition-colors" />
+                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-indigo-500/20 blur-3xl group-hover:bg-indigo-400/30 transition-colors" />
 
-                      <div className="rounded-2xl bg-gradient-to-br from-amber-500/15 via-[#1a1428] to-white/[0.02] border border-amber-400/25 p-4 flex flex-col justify-between gap-3">
-                        <div className="flex items-center justify-between">
-                          <span className="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center">
-                            <Zap className="w-4 h-4 text-amber-300" />
+                        {/* Interactive Click Shockwave */}
+                        {routerClicks > 0 && (
+                          <span
+                            key={routerClicks}
+                            className="trust-ripple-click pointer-events-none absolute top-7 left-7 w-10 h-10 rounded-full border-2 border-cyan-300/80"
+                          />
+                        )}
+
+                        {/* Twinkling Vector Constellation Stars */}
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-4 right-24 w-1.5 h-1.5 rounded-full bg-cyan-200 shadow-[0_0_8px_#a5f3fc]"
+                          style={{ animationDelay: '0.1s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-12 right-9 w-1 h-1 rounded-full bg-indigo-200 shadow-[0_0_6px_#c7d2fe]"
+                          style={{ animationDelay: '0.9s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute bottom-12 right-16 w-1 h-1 rounded-full bg-sky-300 shadow-[0_0_6px_#7dd3fc]"
+                          style={{ animationDelay: '1.5s' }}
+                        />
+
+                        <div className="relative z-10 flex items-center justify-between">
+                          {/* Animated Neural Core + Orbiting Vector Ring + Drifting Vector Glyphs */}
+                          <div className="relative flex items-center gap-2">
+                            <div className="relative w-11 h-11 flex items-center justify-center">
+                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-cyan-400/50" />
+                              <span
+                                className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-indigo-400/40"
+                                style={{ animationDelay: '1.3s' }}
+                              />
+                              <svg
+                                className="guardrail-orbit pointer-events-none absolute -inset-1.5 w-[56px] h-[56px]"
+                                viewBox="0 0 60 60"
+                                fill="none"
+                              >
+                                <circle
+                                  cx="30"
+                                  cy="30"
+                                  r="26"
+                                  stroke="rgba(56, 189, 248, 0.45)"
+                                  strokeWidth="1.2"
+                                  strokeDasharray="4 6"
+                                />
+                                <circle cx="30" cy="4" r="2.2" fill="#67e8f9" />
+                                <circle cx="30" cy="56" r="1.8" fill="#818cf8" />
+                              </svg>
+
+                              <div className="relative w-11 h-11 rounded-2xl bg-cyan-950/85 border border-cyan-300/40 flex items-center justify-center shadow-[0_0_22px_rgba(34,211,238,0.28)] group-hover:scale-110 transition-transform duration-300">
+                                <svg
+                                  className="card-float w-6 h-6 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]"
+                                  viewBox="0 0 28 28"
+                                  fill="none"
+                                >
+                                  <defs>
+                                    <linearGradient
+                                      id="routerNeuralGrad"
+                                      x1="3"
+                                      y1="3"
+                                      x2="25"
+                                      y2="25"
+                                      gradientUnits="userSpaceOnUse"
+                                    >
+                                      <stop offset="0%" stopColor="#a5f3fc" />
+                                      <stop offset="50%" stopColor="#38bdf8" />
+                                      <stop offset="100%" stopColor="#818cf8" />
+                                    </linearGradient>
+                                  </defs>
+                                  <path
+                                    d="M14 3.5L23 8.8v10.4L14 24.5 5 19.2V8.8L14 3.5Z"
+                                    fill="url(#routerNeuralGrad)"
+                                    fillOpacity="0.2"
+                                    stroke="url(#routerNeuralGrad)"
+                                    strokeWidth="1.6"
+                                  />
+                                  <path
+                                    d="M14 9.2v9.6M9.5 11.8l9 4.4M18.5 11.8l-9 4.4"
+                                    stroke="#bae6fd"
+                                    strokeWidth="1.4"
+                                    strokeLinecap="round"
+                                  />
+                                  <circle cx="14" cy="14" r="2.6" fill="#67e8f9" />
+                                </svg>
+                              </div>
+                            </div>
+
+                            {/* Drifting Neural Glyphs */}
+                            <div className="relative h-7 w-7 pointer-events-none select-none font-mono font-bold">
+                              <span
+                                className="bedtime-zzz absolute left-0 bottom-0 text-[9px] text-cyan-200/90"
+                                style={{ animationDelay: '0s' }}
+                              >
+                                ✦
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-2 bottom-2 text-[9px] text-sky-200/90"
+                                style={{ animationDelay: '1s' }}
+                              >
+                                512
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-3.5 bottom-3 text-[9px] text-indigo-200/90"
+                                style={{ animationDelay: '1.9s' }}
+                              >
+                                D
+                              </span>
+                            </div>
+                          </div>
+
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-300/35 inline-flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse shadow-[0_0_6px_#67e8f9]" />
+                            {routerState.badge}
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
-                            O(L) Time
+                        </div>
+
+                        <div className="relative z-10">
+                          <div className="text-sm font-bold text-white group-hover:text-cyan-100 transition-colors">
+                            Semantic Intent Router
+                          </div>
+                          <div className="text-[11px] text-cyan-100/70 mt-0.5">{routerState.subtitle}</div>
+                        </div>
+
+                        {/* Live Shimmering Vector Confidence Bar */}
+                        <div className="relative z-10 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div
+                            className="relative h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 transition-all duration-500 overflow-hidden"
+                            style={{ width: routerState.barWidth }}
+                          >
+                            <div className="guardrail-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+                          </div>
+                        </div>
+                      </button>
+
+                      {/* Right Card: Interactive High-Velocity Prefix Trie Engine */}
+                      <button
+                        type="button"
+                        onClick={() => setTrieClicks((c) => c + 1)}
+                        className="group relative w-full text-left rounded-2xl bg-gradient-to-br from-[#3b1c0a] via-[#1c1028] to-[#080716] border border-amber-400/35 hover:border-amber-300/75 p-4 flex flex-col justify-between gap-3.5 overflow-hidden shadow-[inset_0_0_40px_rgba(251,191,36,0.12)] hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(251,191,36,0.22)] active:scale-[0.985] transition-all duration-300 cursor-pointer"
+                      >
+                        {/* Ambient Solar Amber & Rose Auras */}
+                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-amber-400/18 blur-3xl group-hover:bg-amber-400/28 transition-colors" />
+                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-rose-500/18 blur-3xl group-hover:bg-rose-400/28 transition-colors" />
+
+                        {/* Interactive Click Spark Shockwave */}
+                        {trieClicks > 0 && (
+                          <span
+                            key={trieClicks}
+                            className="trust-ripple-click pointer-events-none absolute top-7 left-7 w-10 h-10 rounded-full border-2 border-amber-300/80"
+                          />
+                        )}
+
+                        {/* Twinkling Golden Spark Stars */}
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-4 right-24 w-1.5 h-1.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]"
+                          style={{ animationDelay: '0.2s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-12 right-9 w-1 h-1 rounded-full bg-rose-200 shadow-[0_0_6px_#fecdd3]"
+                          style={{ animationDelay: '1.1s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute bottom-12 right-16 w-1 h-1 rounded-full bg-orange-200 shadow-[0_0_6px_#fed7aa]"
+                          style={{ animationDelay: '1.7s' }}
+                        />
+
+                        <div className="relative z-10 flex items-center justify-between">
+                          {/* Animated Lightning Trie Core + Reverse Orbit Ring + Drifting Speed Glyphs */}
+                          <div className="relative flex items-center gap-2">
+                            <div className="relative w-11 h-11 flex items-center justify-center">
+                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-amber-400/50" />
+                              <span
+                                className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-rose-400/40"
+                                style={{ animationDelay: '1.3s' }}
+                              />
+                              <svg
+                                className="orbit-reverse pointer-events-none absolute -inset-1.5 w-[56px] h-[56px]"
+                                viewBox="0 0 60 60"
+                                fill="none"
+                              >
+                                <circle
+                                  cx="30"
+                                  cy="30"
+                                  r="26"
+                                  stroke="rgba(251, 191, 36, 0.48)"
+                                  strokeWidth="1.2"
+                                  strokeDasharray="6 5"
+                                />
+                                <circle cx="56" cy="30" r="2.2" fill="#fde047" />
+                                <circle cx="4" cy="30" r="1.8" fill="#fb7185" />
+                              </svg>
+
+                              <div className="relative w-11 h-11 rounded-2xl bg-amber-950/85 border border-amber-300/40 flex items-center justify-center shadow-[0_0_22px_rgba(251,191,36,0.28)] group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                                <svg
+                                  className="trie-bolt-pulse w-6 h-6"
+                                  viewBox="0 0 28 28"
+                                  fill="none"
+                                >
+                                  <defs>
+                                    <linearGradient
+                                      id="trieBoltGrad"
+                                      x1="5"
+                                      y1="2"
+                                      x2="23"
+                                      y2="26"
+                                      gradientUnits="userSpaceOnUse"
+                                    >
+                                      <stop offset="0%" stopColor="#fef08a" />
+                                      <stop offset="50%" stopColor="#fbbf24" />
+                                      <stop offset="100%" stopColor="#fb7185" />
+                                    </linearGradient>
+                                  </defs>
+                                  <path
+                                    d="M15.8 2.8L6.5 15.2h6.8l-1.4 10 9.6-12.6h-6.8l1.1-9.8Z"
+                                    fill="url(#trieBoltGrad)"
+                                    stroke="#fef9c3"
+                                    strokeWidth="1.2"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+
+                            {/* Drifting Velocity Glyphs */}
+                            <div className="relative h-7 w-7 pointer-events-none select-none font-mono font-bold">
+                              <span
+                                className="bedtime-zzz absolute left-0 bottom-0 text-[9px] text-amber-200/90"
+                                style={{ animationDelay: '0.15s' }}
+                              >
+                                ⚡
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-2 bottom-2 text-[9px] text-orange-200/90"
+                                style={{ animationDelay: '1.1s' }}
+                              >
+                                O(L)
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-3.5 bottom-3 text-[9px] text-rose-200/90"
+                                style={{ animationDelay: '2s' }}
+                              >
+                                ✦
+                              </span>
+                            </div>
+                          </div>
+
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-300/35 inline-flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse shadow-[0_0_6px_#fde047]" />
+                            {trieState.badge}
                           </span>
                         </div>
-                        <div>
-                          <div className="text-sm font-bold text-white">Prefix Trie Engine</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">3x History Boost • Zero Lag</div>
+
+                        <div className="relative z-10">
+                          <div className="text-sm font-bold text-white group-hover:text-amber-100 transition-colors">
+                            Prefix Trie Engine
+                          </div>
+                          <div className="text-[11px] text-amber-100/70 mt-0.5">{trieState.subtitle}</div>
                         </div>
-                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                          <div className="h-full w-[98%] rounded-full bg-gradient-to-r from-amber-400 to-rose-400" />
+
+                        {/* Live Shimmering Velocity Bar */}
+                        <div className="relative z-10 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div
+                            className="relative h-full rounded-full bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 transition-all duration-500 overflow-hidden"
+                            style={{ width: trieState.barWidth }}
+                          >
+                            <div
+                              className="guardrail-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+                              style={{ animationDelay: '0.6s' }}
+                            />
+                          </div>
                         </div>
-                      </div>
+                      </button>
                     </div>
 
                     <div className="flex items-center gap-2 text-xs text-cyan-300/90 font-mono">
@@ -441,65 +717,268 @@ export default function ReimagineSection({ onLaunchApp }) {
                 {current.id === 'trust' && (
                   <div className="my-auto space-y-4">
                     <div className="grid sm:grid-cols-2 gap-4">
-                      {/* Left Card: Official Google-Only Redirect */}
-                      <div className="rounded-2xl bg-gradient-to-br from-blue-500/15 via-[#0d1833] to-black/40 border border-blue-400/30 p-5 flex flex-col justify-between gap-4">
-                        <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
-                            <svg className="w-5 h-5" viewBox="0 0 24 24">
-                              <path
-                                fill="#4285F4"
-                                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                      {/* Left Card: Interactive Holographic Official Google-Only Redirect */}
+                      <button
+                        type="button"
+                        onClick={() => setGoogleClicks((c) => c + 1)}
+                        className="group relative w-full text-left rounded-2xl bg-gradient-to-br from-[#0a245c] via-[#0b1636] to-[#050817] border border-blue-400/35 hover:border-sky-300/75 p-5 flex flex-col justify-between gap-4 overflow-hidden shadow-[inset_0_0_40px_rgba(59,130,246,0.14)] hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(59,130,246,0.24)] active:scale-[0.985] transition-all duration-300 cursor-pointer"
+                      >
+                        {/* Ambient Sapphire & Verified Emerald Auras */}
+                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-blue-500/20 blur-3xl group-hover:bg-blue-400/30 transition-colors" />
+                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-emerald-400/15 blur-3xl group-hover:bg-emerald-400/25 transition-colors" />
+
+                        {/* Interactive Click Verification Wave */}
+                        {googleClicks > 0 && (
+                          <span
+                            key={googleClicks}
+                            className="trust-ripple-click pointer-events-none absolute top-8 left-8 w-11 h-11 rounded-full border-2 border-sky-300/80"
+                          />
+                        )}
+
+                        {/* Twinkling Google-Spectrum Micro Stars */}
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-4 right-28 w-1.5 h-1.5 rounded-full bg-[#4285F4] shadow-[0_0_8px_#4285F4]"
+                          style={{ animationDelay: '0s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-12 right-10 w-1 h-1 rounded-full bg-[#34A853] shadow-[0_0_6px_#34A853]"
+                          style={{ animationDelay: '0.8s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-16 left-24 w-1 h-1 rounded-full bg-[#FBBC05] shadow-[0_0_6px_#FBBC05]"
+                          style={{ animationDelay: '1.4s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute bottom-14 right-8 w-1 h-1 rounded-full bg-[#EA4335] shadow-[0_0_6px_#EA4335]"
+                          style={{ animationDelay: '1.9s' }}
+                        />
+
+                        <div className="relative z-10 flex items-center justify-between">
+                          {/* Spinning 4-Color Google Halo + Floating Google Emblem + Drifting Redirect Glyphs */}
+                          <div className="relative flex items-center gap-2">
+                            <div className="relative w-12 h-12 flex items-center justify-center">
+                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-sky-400/45" />
+                              {/* Spinning 4-Color Google Conic Ring */}
+                              <div
+                                className="google-orbit-spin pointer-events-none absolute -inset-[2px] rounded-[1.08rem] opacity-85"
+                                style={{
+                                  background:
+                                    'conic-gradient(from 0deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4)',
+                                }}
                               />
-                              <path
-                                fill="#34A853"
-                                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
-                              />
-                              <path
-                                fill="#FBBC05"
-                                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
-                              />
-                              <path
-                                fill="#EA4335"
-                                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
-                              />
-                            </svg>
+                              <div className="relative w-11 h-11 rounded-[0.95rem] bg-[#0b1533] flex items-center justify-center shadow-[0_0_22px_rgba(66,133,244,0.3)] group-hover:scale-110 transition-transform duration-300">
+                                <svg className="card-float w-5 h-5" viewBox="0 0 24 24">
+                                  <path
+                                    fill="#4285F4"
+                                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                                  />
+                                  <path
+                                    fill="#34A853"
+                                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                                  />
+                                  <path
+                                    fill="#FBBC05"
+                                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                                  />
+                                  <path
+                                    fill="#EA4335"
+                                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+
+                            {/* Drifting Redirect Sparkles */}
+                            <div className="relative h-8 w-7 pointer-events-none select-none font-mono font-bold">
+                              <span
+                                className="bedtime-zzz absolute left-0 bottom-0 text-[10px] text-sky-300/90"
+                                style={{ animationDelay: '0s' }}
+                              >
+                                ↗
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-2 bottom-2 text-[9px] text-emerald-300/90"
+                                style={{ animationDelay: '0.95s' }}
+                              >
+                                ✓
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-3.5 bottom-3.5 text-[9px] text-amber-200/90"
+                                style={{ animationDelay: '1.85s' }}
+                              >
+                                ✦
+                              </span>
+                            </div>
                           </div>
-                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                            Official Redirect
+
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 inline-flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
+                            {googleState.badge}
                           </span>
                         </div>
 
-                        <div>
-                          <div className="text-sm font-bold text-white">Redirects Only to Google</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="relative z-10">
+                          <div className="text-sm font-bold text-white group-hover:text-sky-100 transition-colors">
+                            Redirects Only to Google
+                          </div>
+                          <div className="text-[11px] text-sky-100/70 mt-0.5">
                             Every web search opens trusted Google results directly
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-[10px] font-mono">
-                          <span className="text-sky-300">https://google.com</span>
-                          <span className="text-emerald-400">✓ Verified</span>
+                        {/* Live Shimmering Verified Google URL Strip */}
+                        <div className="relative z-10 overflow-hidden flex items-center justify-between px-3 py-1.5 rounded-xl bg-black/45 border border-sky-400/25 backdrop-blur-md text-[10px] font-mono">
+                          <div className="guardrail-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-sky-300/20 to-transparent" />
+                          <span className="relative text-sky-300 inline-flex items-center gap-1.5">
+                            <Lock className="w-2.5 h-2.5 text-emerald-400" />
+                            https://google.com
+                          </span>
+                          <span className="relative text-emerald-300 font-semibold">{googleState.status}</span>
                         </div>
-                      </div>
+                      </button>
 
-                      {/* Right Card: Zero Virus & Zero Data Corruption */}
-                      <div className="rounded-2xl bg-gradient-to-br from-emerald-500/15 via-[#0a2124] to-black/40 border border-emerald-400/30 p-5 flex flex-col justify-between gap-4">
-                        <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center">
-                            <ShieldCheck className="w-5 h-5 text-emerald-300" />
+                      {/* Right Card: Interactive Zero-Risk Cyber Vault & Clean Protection */}
+                      <button
+                        type="button"
+                        onClick={() => setShieldClicks((c) => c + 1)}
+                        className="group relative w-full text-left rounded-2xl bg-gradient-to-br from-[#06362e] via-[#072026] to-[#040b15] border border-emerald-400/35 hover:border-emerald-300/75 p-5 flex flex-col justify-between gap-4 overflow-hidden shadow-[inset_0_0_40px_rgba(16,185,129,0.14)] hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(16,185,129,0.24)] active:scale-[0.985] transition-all duration-300 cursor-pointer"
+                      >
+                        {/* Ambient Emerald & Cyan Cyber Vault Auras */}
+                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-emerald-400/18 blur-3xl group-hover:bg-emerald-400/28 transition-colors" />
+                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-cyan-400/18 blur-3xl group-hover:bg-cyan-400/28 transition-colors" />
+
+                        {/* Interactive Click Firewall Pulse */}
+                        {shieldClicks > 0 && (
+                          <span
+                            key={shieldClicks}
+                            className="trust-ripple-click pointer-events-none absolute top-8 left-8 w-11 h-11 rounded-full border-2 border-emerald-300/85"
+                          />
+                        )}
+
+                        {/* Twinkling Clean Protection Particles */}
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-4 right-24 w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7]"
+                          style={{ animationDelay: '0.2s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute top-12 right-10 w-1 h-1 rounded-full bg-cyan-300 shadow-[0_0_6px_#67e8f9]"
+                          style={{ animationDelay: '1s' }}
+                        />
+                        <span
+                          className="bedtime-star pointer-events-none absolute bottom-14 right-12 w-1 h-1 rounded-full bg-teal-200 shadow-[0_0_6px_#99f6e4]"
+                          style={{ animationDelay: '1.6s' }}
+                        />
+
+                        <div className="relative z-10 flex items-center justify-between">
+                          {/* Animated Sonar Radar + Orbiting Firewall Ring + Floating Shield + Drifting Glyphs */}
+                          <div className="relative flex items-center gap-2">
+                            <div className="relative w-12 h-12 flex items-center justify-center">
+                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-emerald-400/55" />
+                              <span
+                                className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-cyan-300/45"
+                                style={{ animationDelay: '1.3s' }}
+                              />
+                              <svg
+                                className="guardrail-orbit pointer-events-none absolute -inset-1.5 w-[60px] h-[60px]"
+                                viewBox="0 0 60 60"
+                                fill="none"
+                              >
+                                <circle
+                                  cx="30"
+                                  cy="30"
+                                  r="27"
+                                  stroke="rgba(52, 211, 153, 0.5)"
+                                  strokeWidth="1.2"
+                                  strokeDasharray="5 6"
+                                />
+                                <circle cx="30" cy="3" r="2.2" fill="#6ee7b7" />
+                                <circle cx="30" cy="57" r="1.8" fill="#22d3ee" />
+                              </svg>
+
+                              <div className="relative w-12 h-12 rounded-2xl bg-emerald-950/85 border border-emerald-300/40 flex items-center justify-center shadow-[0_0_24px_rgba(16,185,129,0.32)] group-hover:scale-110 transition-transform duration-300">
+                                <svg
+                                  className="card-float w-6 h-6 drop-shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+                                  viewBox="0 0 28 28"
+                                  fill="none"
+                                >
+                                  <defs>
+                                    <linearGradient
+                                      id="trustVaultShieldGrad"
+                                      x1="4"
+                                      y1="2"
+                                      x2="24"
+                                      y2="26"
+                                      gradientUnits="userSpaceOnUse"
+                                    >
+                                      <stop offset="0%" stopColor="#6ee7b7" />
+                                      <stop offset="55%" stopColor="#10b981" />
+                                      <stop offset="100%" stopColor="#22d3ee" />
+                                    </linearGradient>
+                                  </defs>
+                                  <path
+                                    d="M14 2.5L4.5 6.5v6.8c0 6.1 4.05 11.78 9.5 13.2 5.45-1.42 9.5-7.1 9.5-13.2V6.5L14 2.5Z"
+                                    fill="url(#trustVaultShieldGrad)"
+                                    fillOpacity="0.24"
+                                    stroke="url(#trustVaultShieldGrad)"
+                                    strokeWidth="1.8"
+                                  />
+                                  <path
+                                    d="M10.2 14.3l2.6 2.6 5.2-5.4"
+                                    stroke="#a7f3d0"
+                                    strokeWidth="2.1"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
+
+                            {/* Drifting Clean-Shield Micro Glyphs */}
+                            <div className="relative h-8 w-7 pointer-events-none select-none font-mono font-bold">
+                              <span
+                                className="bedtime-zzz absolute left-0 bottom-0 text-[9px] text-emerald-200/90"
+                                style={{ animationDelay: '0.1s' }}
+                              >
+                                0%
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-2.5 bottom-2 text-[9px] text-cyan-200/90"
+                                style={{ animationDelay: '1.05s' }}
+                              >
+                                ✓
+                              </span>
+                              <span
+                                className="bedtime-zzz absolute left-4 bottom-3.5 text-[9px] text-teal-200/90"
+                                style={{ animationDelay: '1.95s' }}
+                              >
+                                ✦
+                              </span>
+                            </div>
                           </div>
-                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
-                            0% Risk
+
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-300/35 inline-flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
+                            {shieldState.badge}
                           </span>
                         </div>
 
-                        <div>
-                          <div className="text-sm font-bold text-white">No Virus • No Data Risk</div>
-                          <div className="text-[11px] text-slate-400 mt-0.5">
-                            No shady popups, downloads, or data corruption — ever
+                        <div className="relative z-10">
+                          <div className="text-sm font-bold text-white group-hover:text-emerald-100 transition-colors">
+                            No Virus • No Data Risk
                           </div>
+                          <div className="text-[11px] text-emerald-100/70 mt-0.5">{shieldState.subtitle}</div>
                         </div>
-                      </div>
+
+                        {/* Minimal Live Shimmering Clean-Integrity Pulse Wave */}
+                        <div className="relative z-10 flex items-center gap-2 pt-0.5">
+                          <div className="relative flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                            <div className="relative h-full w-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 overflow-hidden">
+                              <div className="guardrail-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+                            </div>
+                          </div>
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse flex-shrink-0" />
+                        </div>
+                      </button>
                     </div>
                   </div>
                 )}

@@ -863,3 +863,77 @@
   animation: guardrail-shimmer 2.8s ease-in-out infinite;
 }
 
+/* Interactive Motion Cards: Neural Router, Prefix Trie, Google Halo & Zero-Risk Vault */
+@keyframes card-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4.5px) rotate(3deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes trie-bolt-pulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+  }
+  50% {
+    transform: translateY(-4px) scale(1.09);
+    filter: drop-shadow(0 0 15px rgba(251, 113, 133, 0.9));
+  }
+}
+
+@keyframes trust-ripple-click {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.card-float {
+  animation: card-float 3.8s ease-in-out infinite;
+}
+
+.orbit-reverse {
+  animation: orbit-reverse 7.5s linear infinite;
+}
+
+.trie-bolt-pulse {
+  animation: trie-bolt-pulse 3.1s ease-in-out infinite;
+}
+
+.google-orbit-spin {
+  animation: genz-halo-spin 4.5s linear infinite;
+}
+
+.group:hover .google-orbit-spin {
+  animation-duration: 1.6s;
+}
+
+.group:hover .guardrail-orbit {
+  animation-duration: 3.5s;
+}
+
+.group:hover .orbit-reverse {
+  animation-duration: 3s;
+}
+
+.trust-ripple-click {
+  animation: trust-ripple-click 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
