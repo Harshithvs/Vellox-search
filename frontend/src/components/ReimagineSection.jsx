@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Moon,
   ArrowRight,
-  CheckCircle2,
   Sparkles,
   HeartHandshake,
 } from 'lucide-react';
@@ -391,35 +390,100 @@ export default function ReimagineSection({ onLaunchApp }) {
         </div>
       </div>
 
-      {/* Friendly User Trust & Comfort Strip */}
-      <div className="relative z-10 mt-10 pt-7 border-t border-white/15 flex flex-col lg:flex-row items-center justify-between gap-5">
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-          {[
-            { icon: CheckCircle2, text: 'Always Redirects to Official Google', tone: 'text-emerald-300' },
-            { icon: ShieldCheck, text: 'Zero Virus or Data Corruption Risk', tone: 'text-cyan-300' },
-            { icon: HeartHandshake, text: 'Friendly, Clean & Stress-Free Browsing', tone: 'text-amber-300' },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.text}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-purple-50 backdrop-blur-md"
-              >
-                <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${item.tone}`} />
-                <span>{item.text}</span>
+      {/* Creative Interactive Trust & Comfort Visual Cards */}
+      <div className="relative z-10 mt-10 pt-8 border-t border-white/15 space-y-6">
+        <div className="grid md:grid-cols-3 gap-4">
+          {/* Card 1: Official Google-Only Redirect */}
+          <button
+            type="button"
+            onClick={() => setActiveIdx(3)}
+            className="group relative text-left rounded-2xl p-4 bg-gradient-to-br from-blue-500/15 via-white/[0.04] to-transparent border border-blue-400/25 hover:border-blue-300/60 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(59,130,246,0.22)] transition-all duration-300 overflow-hidden cursor-pointer flex items-center gap-3.5"
+          >
+            <div className="pointer-events-none absolute -top-10 -right-10 w-24 h-24 rounded-full bg-blue-400/20 blur-2xl group-hover:bg-blue-400/35 transition-colors" />
+            <div className="relative w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg className="w-5 h-5" viewBox="0 0 24 24">
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                />
+              </svg>
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#1c103b] animate-pulse" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-white group-hover:text-sky-200 transition-colors">
+                Official Google Only
               </div>
-            );
-          })}
+              <div className="text-[11px] text-purple-100/75 truncate">
+                Verified direct redirects every time
+              </div>
+            </div>
+          </button>
+
+          {/* Card 2: Zero Virus & Data Corruption Risk */}
+          <button
+            type="button"
+            onClick={() => setActiveIdx(3)}
+            className="group relative text-left rounded-2xl p-4 bg-gradient-to-br from-emerald-500/15 via-white/[0.04] to-transparent border border-emerald-400/25 hover:border-emerald-300/60 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(16,185,129,0.22)] transition-all duration-300 overflow-hidden cursor-pointer flex items-center gap-3.5"
+          >
+            <div className="pointer-events-none absolute -top-10 -right-10 w-24 h-24 rounded-full bg-emerald-400/20 blur-2xl group-hover:bg-emerald-400/35 transition-colors" />
+            <div className="relative w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <ShieldCheck className="w-5 h-5 text-emerald-300" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-white group-hover:text-emerald-200 transition-colors">
+                Zero Virus or Data Risk
+              </div>
+              <div className="text-[11px] text-purple-100/75 truncate">
+                No downloads, popups, or corruption
+              </div>
+            </div>
+          </button>
+
+          {/* Card 3: Friendly & Comfort-First Browsing */}
+          <button
+            type="button"
+            onClick={onLaunchApp}
+            className="group relative text-left rounded-2xl p-4 bg-gradient-to-br from-amber-500/15 via-white/[0.04] to-transparent border border-amber-400/25 hover:border-amber-300/60 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(245,158,11,0.22)] transition-all duration-300 overflow-hidden cursor-pointer flex items-center gap-3.5"
+          >
+            <div className="pointer-events-none absolute -top-10 -right-10 w-24 h-24 rounded-full bg-amber-400/20 blur-2xl group-hover:bg-amber-400/35 transition-colors" />
+            <div className="relative w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/35 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <HeartHandshake className="w-5 h-5 text-amber-300" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-white group-hover:text-amber-200 transition-colors">
+                Friendly &amp; Stress-Free
+              </div>
+              <div className="text-[11px] text-purple-100/75 truncate">
+                100% browser-safe, fast &amp; welcoming
+              </div>
+            </div>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onLaunchApp}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-cyan-50 text-[#26114d] font-bold text-sm shadow-[0_0_25px_rgba(255,255,255,0.28)] hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer flex-shrink-0"
-        >
-          <span>Start Searching Safely</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        {/* Centered Glowing Interactive CTA Button */}
+        <div className="flex justify-center pt-1">
+          <button
+            type="button"
+            onClick={onLaunchApp}
+            className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-cyan-400 via-sky-300 to-white text-[#1e0e42] font-extrabold text-sm sm:text-base shadow-[0_0_35px_rgba(56,189,248,0.45)] hover:shadow-[0_0_50px_rgba(56,189,248,0.65)] hover:scale-[1.04] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4 text-indigo-700" />
+            <span>Start Searching Safely with velloX</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
       </div>
     </section>
   );
