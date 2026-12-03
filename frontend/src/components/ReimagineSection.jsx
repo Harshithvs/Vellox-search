@@ -257,12 +257,9 @@ export default function ReimagineSection({ onLaunchApp }) {
                           <div className="text-[11px] text-slate-400 mt-0.5">Real-time query screening</div>
                         </div>
 
-                        <div className="flex items-center gap-2">
-                          <span className="flex-1 text-center py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-mono text-emerald-300">
-                            ✓ Safe Allowed
-                          </span>
-                          <span className="flex-1 text-center py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[10px] font-mono text-rose-300">
-                            ✕ Unsafe Cut
+                        <div className="flex items-center">
+                          <span className="w-full text-center py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-mono text-emerald-300">
+                            ✓ Safe Content Verified
                           </span>
                         </div>
                       </div>
