@@ -651,7 +651,7 @@ export default function LandingPage({ onLaunchApp }) {
               </div>
             </div>
 
-            {/* Developer Links: GitHub + Interactive FastAPI /docs */}
+            {/* Developer Link: GitHub */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href="https://github.com/Harshithvs/Vellox-search"
@@ -664,24 +664,6 @@ export default function LandingPage({ onLaunchApp }) {
                 </svg>
                 <span>GitHub Repository</span>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-colors" />
-              </a>
-
-              <a
-                href={
-                  typeof window !== 'undefined' && window.location.port === '5173'
-                    ? 'http://127.0.0.1:8000/docs'
-                    : '/docs'
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/35 hover:border-cyan-300/60 text-xs sm:text-sm font-semibold text-cyan-200 transition-all hover:-translate-y-0.5"
-              >
-                <Terminal className="w-4 h-4 text-cyan-300" />
-                <span>FastAPI /docs</span>
-                <span className="px-1.5 py-0.5 rounded-md bg-cyan-400/15 text-[10px] font-mono text-cyan-300">
-                  Swagger
-                </span>
-                <ExternalLink className="w-3.5 h-3.5 text-cyan-300/75 group-hover:text-cyan-200 transition-colors" />
               </a>
             </div>
           </div>
