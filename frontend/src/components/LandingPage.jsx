@@ -646,6 +646,26 @@ export default function LandingPage({ onLaunchApp }) {
           </div>
         </section>
       </main>
+
+      {/* Signature Minimal Full-Width Footer */}
+      <footer className="relative z-10 w-full border-t border-indigo-400/20 bg-gradient-to-r from-[#060514] via-[#0d0824] to-[#060514] py-9 sm:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center md:text-left">
+          {/* Left: Project Name */}
+          <div className="font-serif text-base sm:text-lg tracking-[0.08em] bg-gradient-to-r from-cyan-200 via-indigo-200 to-purple-200 bg-clip-text text-transparent">
+            velloX Search Engine
+          </div>
+
+          {/* Center: Signature Quote */}
+          <div className="font-serif italic text-sm sm:text-base tracking-wide text-indigo-200/80 text-center">
+            &ldquo;One query. many engines. Zero noise.&rdquo;
+          </div>
+
+          {/* Right: Copyright */}
+          <div className="text-xs tracking-[0.06em] text-slate-400/80 md:text-right">
+            &copy; 2026 velloX Search Engine
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
