@@ -821,3 +821,45 @@
   animation: bedtime-zzz-drift 2.8s ease-out infinite;
 }
 
+/* Live Smart Guardrail Shield Radar & Shimmer Animations */
+@keyframes guardrail-sonar {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes guardrail-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes guardrail-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.guardrail-sonar {
+  animation: guardrail-sonar 2.6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+.guardrail-orbit {
+  animation: guardrail-orbit 9s linear infinite;
+}
+
+.guardrail-shimmer {
+  animation: guardrail-shimmer 2.8s ease-in-out infinite;
+}
+
