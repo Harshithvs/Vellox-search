@@ -1170,6 +1170,25 @@
   animation-duration: 0.65s;
 }
 
+/* Semantic Intent Router Live Neural Synapse Routing Animation */
+@keyframes router-synapse-flow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.router-synapse-flow {
+  animation: router-synapse-flow 2s linear infinite;
+}
+
+.group:hover .router-synapse-flow {
+  animation-duration: 0.95s;
+}
+
+
 
 
 

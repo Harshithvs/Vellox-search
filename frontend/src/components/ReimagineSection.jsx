@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Mic,
   Camera,
-  Zap,
   Lock,
   ShieldCheck,
   ArrowRight,
@@ -34,9 +33,9 @@ const REIMAGINE_TABS = [
 ];
 
 const ROUTER_STATES = [
-  { badge: '512-D Vector', subtitle: '16 Domains • Meaning Match', barWidth: '94%' },
-  { badge: '98% Match', subtitle: 'Code & AI • Vector Locked', barWidth: '98%' },
-  { badge: '16 Domains', subtitle: 'Zero-Noise Intent Routing', barWidth: '96%' },
+  { subtitle: '16 Domains • Meaning Match', barWidth: '94%' },
+  { subtitle: 'Code & AI • Vector Locked', barWidth: '98%' },
+  { subtitle: 'Zero-Noise Intent Routing', barWidth: '96%' },
 ];
 
 const TRIE_STATES = [
@@ -198,97 +197,136 @@ export default function ReimagineSection({ onLaunchApp }) {
                           style={{ animationDelay: '1.5s' }}
                         />
 
-                        <div className="relative z-10 flex items-center justify-between">
-                          {/* Animated Neural Core + Orbiting Vector Ring + Drifting Vector Glyphs */}
-                          <div className="relative flex items-center gap-2">
-                            <div className="relative w-11 h-11 flex items-center justify-center">
-                              <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-cyan-400/50" />
-                              <span
-                                className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-indigo-400/40"
-                                style={{ animationDelay: '1.3s' }}
+                        {/* Top Row: Animated Neural Core + Live Multi-Branch Neural Intent Routing Web */}
+                        <div className="relative z-10 flex items-center gap-3">
+                          <div className="relative w-11 h-11 flex items-center justify-center flex-shrink-0">
+                            <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-cyan-400/50" />
+                            <span
+                              className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-indigo-400/40"
+                              style={{ animationDelay: '1.3s' }}
+                            />
+                            <svg
+                              className="guardrail-orbit pointer-events-none absolute -inset-1.5 w-[56px] h-[56px]"
+                              viewBox="0 0 60 60"
+                              fill="none"
+                            >
+                              <circle
+                                cx="30"
+                                cy="30"
+                                r="26"
+                                stroke="rgba(56, 189, 248, 0.45)"
+                                strokeWidth="1.2"
+                                strokeDasharray="4 6"
                               />
+                              <circle cx="30" cy="4" r="2.2" fill="#67e8f9" />
+                              <circle cx="30" cy="56" r="1.8" fill="#818cf8" />
+                            </svg>
+
+                            <div className="relative w-11 h-11 rounded-2xl bg-cyan-950/85 border border-cyan-300/40 flex items-center justify-center shadow-[0_0_22px_rgba(34,211,238,0.28)] group-hover:scale-110 transition-transform duration-300">
                               <svg
-                                className="guardrail-orbit pointer-events-none absolute -inset-1.5 w-[56px] h-[56px]"
-                                viewBox="0 0 60 60"
+                                className="card-float w-6 h-6 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]"
+                                viewBox="0 0 28 28"
                                 fill="none"
                               >
-                                <circle
-                                  cx="30"
-                                  cy="30"
-                                  r="26"
-                                  stroke="rgba(56, 189, 248, 0.45)"
-                                  strokeWidth="1.2"
-                                  strokeDasharray="4 6"
+                                <defs>
+                                  <linearGradient
+                                    id="routerNeuralGrad"
+                                    x1="3"
+                                    y1="3"
+                                    x2="25"
+                                    y2="25"
+                                    gradientUnits="userSpaceOnUse"
+                                  >
+                                    <stop offset="0%" stopColor="#a5f3fc" />
+                                    <stop offset="50%" stopColor="#38bdf8" />
+                                    <stop offset="100%" stopColor="#818cf8" />
+                                  </linearGradient>
+                                </defs>
+                                <path
+                                  d="M14 3.5L23 8.8v10.4L14 24.5 5 19.2V8.8L14 3.5Z"
+                                  fill="url(#routerNeuralGrad)"
+                                  fillOpacity="0.2"
+                                  stroke="url(#routerNeuralGrad)"
+                                  strokeWidth="1.6"
                                 />
-                                <circle cx="30" cy="4" r="2.2" fill="#67e8f9" />
-                                <circle cx="30" cy="56" r="1.8" fill="#818cf8" />
+                                <path
+                                  d="M14 9.2v9.6M9.5 11.8l9 4.4M18.5 11.8l-9 4.4"
+                                  stroke="#bae6fd"
+                                  strokeWidth="1.4"
+                                  strokeLinecap="round"
+                                />
+                                <circle cx="14" cy="14" r="2.6" fill="#67e8f9" />
                               </svg>
-
-                              <div className="relative w-11 h-11 rounded-2xl bg-cyan-950/85 border border-cyan-300/40 flex items-center justify-center shadow-[0_0_22px_rgba(34,211,238,0.28)] group-hover:scale-110 transition-transform duration-300">
-                                <svg
-                                  className="card-float w-6 h-6 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]"
-                                  viewBox="0 0 28 28"
-                                  fill="none"
-                                >
-                                  <defs>
-                                    <linearGradient
-                                      id="routerNeuralGrad"
-                                      x1="3"
-                                      y1="3"
-                                      x2="25"
-                                      y2="25"
-                                      gradientUnits="userSpaceOnUse"
-                                    >
-                                      <stop offset="0%" stopColor="#a5f3fc" />
-                                      <stop offset="50%" stopColor="#38bdf8" />
-                                      <stop offset="100%" stopColor="#818cf8" />
-                                    </linearGradient>
-                                  </defs>
-                                  <path
-                                    d="M14 3.5L23 8.8v10.4L14 24.5 5 19.2V8.8L14 3.5Z"
-                                    fill="url(#routerNeuralGrad)"
-                                    fillOpacity="0.2"
-                                    stroke="url(#routerNeuralGrad)"
-                                    strokeWidth="1.6"
-                                  />
-                                  <path
-                                    d="M14 9.2v9.6M9.5 11.8l9 4.4M18.5 11.8l-9 4.4"
-                                    stroke="#bae6fd"
-                                    strokeWidth="1.4"
-                                    strokeLinecap="round"
-                                  />
-                                  <circle cx="14" cy="14" r="2.6" fill="#67e8f9" />
-                                </svg>
-                              </div>
-                            </div>
-
-                            {/* Drifting Neural Glyphs */}
-                            <div className="relative h-7 w-7 pointer-events-none select-none font-mono font-bold">
-                              <span
-                                className="bedtime-zzz absolute left-0 bottom-0 text-[9px] text-cyan-200/90"
-                                style={{ animationDelay: '0s' }}
-                              >
-                                ✦
-                              </span>
-                              <span
-                                className="bedtime-zzz absolute left-2 bottom-2 text-[9px] text-sky-200/90"
-                                style={{ animationDelay: '1s' }}
-                              >
-                                512
-                              </span>
-                              <span
-                                className="bedtime-zzz absolute left-3.5 bottom-3 text-[9px] text-indigo-200/90"
-                                style={{ animationDelay: '1.9s' }}
-                              >
-                                D
-                              </span>
                             </div>
                           </div>
 
-                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-300/35 inline-flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse shadow-[0_0_6px_#67e8f9]" />
-                            {routerState.badge}
-                          </span>
+                          {/* Live Neural Intent Routing Web Chamber */}
+                          <div className="relative flex-1 min-w-0 h-11 rounded-xl bg-black/40 border border-cyan-400/25 overflow-hidden shadow-[inset_0_0_18px_rgba(34,211,238,0.12)]">
+                            <svg
+                              className="w-full h-full"
+                              viewBox="0 0 130 44"
+                              fill="none"
+                              preserveAspectRatio="none"
+                            >
+                              {/* Static Faint Synapse Paths */}
+                              <path
+                                d="M18 22 C 48 22, 68 10, 112 10"
+                                stroke="rgba(56, 189, 248, 0.22)"
+                                strokeWidth="1.4"
+                              />
+                              <path
+                                d="M18 22 L 112 22"
+                                stroke="rgba(103, 232, 249, 0.28)"
+                                strokeWidth="1.4"
+                              />
+                              <path
+                                d="M18 22 C 48 22, 68 34, 112 34"
+                                stroke="rgba(129, 140, 248, 0.22)"
+                                strokeWidth="1.4"
+                              />
+
+                              {/* Animated Glowing Neural Signal Pulses */}
+                              <path
+                                d="M18 22 C 48 22, 68 10, 112 10"
+                                pathLength="100"
+                                stroke="#38bdf8"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeDasharray="22 78"
+                                className="router-synapse-flow"
+                                style={{ animationDelay: '0s' }}
+                              />
+                              <path
+                                d="M18 22 L 112 22"
+                                pathLength="100"
+                                stroke="#67e8f9"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeDasharray="24 76"
+                                className="router-synapse-flow"
+                                style={{ animationDelay: '0.65s' }}
+                              />
+                              <path
+                                d="M18 22 C 48 22, 68 34, 112 34"
+                                pathLength="100"
+                                stroke="#818cf8"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeDasharray="22 78"
+                                className="router-synapse-flow"
+                                style={{ animationDelay: '1.3s' }}
+                              />
+
+                              {/* Left Query Origin Node */}
+                              <circle cx="18" cy="22" r="4.2" fill="#083344" stroke="#67e8f9" strokeWidth="1.5" />
+                              <circle cx="18" cy="22" r="1.8" fill="#a5f3fc" />
+
+                              {/* Right Domain Destination Nodes */}
+                              <circle cx="112" cy="10" r="3" fill="#0c2d48" stroke="#38bdf8" strokeWidth="1.3" />
+                              <circle cx="112" cy="22" r="3.4" fill="#083344" stroke="#67e8f9" strokeWidth="1.5" />
+                              <circle cx="112" cy="34" r="3" fill="#1e1b4b" stroke="#818cf8" strokeWidth="1.3" />
+                            </svg>
+                          </div>
                         </div>
 
                         <div className="relative z-10">
@@ -530,11 +568,6 @@ export default function ReimagineSection({ onLaunchApp }) {
                           </div>
                         </div>
                       </button>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-xs text-cyan-300/90 font-mono">
-                      <Zap className="w-3.5 h-3.5 text-amber-400" />
-                      <span>512-D Intent Router Active</span>
                     </div>
                   </div>
                 )}
