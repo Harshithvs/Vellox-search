@@ -118,11 +118,6 @@ export default function ReimagineSection({ onLaunchApp }) {
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               </div>
 
-              <div className="flex-1 max-w-xs mx-auto px-3 py-1 rounded-lg bg-white/[0.08] border border-white/10 flex items-center gap-2 text-[11px] text-purple-100/80 font-mono truncate">
-                <Search className="w-3 h-3 text-cyan-300 flex-shrink-0" />
-                <span className="truncate">{current.searchText}</span>
-              </div>
-
               <img
                 src="/vellox-logo.png"
                 alt="velloX"
@@ -306,8 +301,7 @@ export default function ReimagineSection({ onLaunchApp }) {
                 )}
 
                 {/* Minimal Action Footer */}
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-slate-400">{current.windowTitle}</span>
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-end">
                   <button
                     type="button"
                     onClick={onLaunchApp}
