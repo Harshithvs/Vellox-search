@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Lenis from 'lenis';
 import {
-  Sparkles,
   Zap,
   ShieldCheck,
   Mic,
@@ -24,6 +23,8 @@ export default function LandingPage({ onLaunchApp }) {
   const videoRef = useRef(null);
   const [showVelloxIntro, setShowVelloxIntro] = useState(true);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const [brandMagnet, setBrandMagnet] = useState({ x: 0, y: 0, rot: 0 });
+  const [brandPopKey, setBrandPopKey] = useState(0);
 
   // Butter-smooth weighted inertia scrolling (Lenis) scoped strictly to LandingPage
   useEffect(() => {
@@ -111,6 +112,35 @@ export default function LandingPage({ onLaunchApp }) {
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
   };
 
+  const handleBrandMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    setBrandMagnet({
+      x: dx * 8,
+      y: dy * 5,
+      rot: dx * 3.5,
+    });
+  };
+
+  const handleBrandMouseLeave = () => {
+    setBrandMagnet({ x: 0, y: 0, rot: 0 });
+  };
+
+  const handleBrandClick = () => {
+    setBrandPopKey((k) => k + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const VELLOX_LETTERS = [
+    { ch: 'v', color: '#38bdf8', glow: 'rgba(56,189,248,0.65)', delay: '0s' },
+    { ch: 'e', color: '#fb7185', glow: 'rgba(251,113,133,0.65)', delay: '0.12s' },
+    { ch: 'l', color: '#facc15', glow: 'rgba(250,204,21,0.65)', delay: '0.24s' },
+    { ch: 'l', color: '#818cf8', glow: 'rgba(129,140,248,0.65)', delay: '0.36s' },
+    { ch: 'o', color: '#34d399', glow: 'rgba(52,211,153,0.65)', delay: '0.48s' },
+    { ch: 'X', color: '#fb923c', glow: 'rgba(251,146,60,0.75)', delay: '0.6s', big: true },
+  ];
+
   return (
     <div className="min-h-screen bg-[#040612] text-slate-100 relative overflow-x-clip selection:bg-indigo-500 selection:text-white">
       {/* Looped Animated Aurora & Grid Background */}
@@ -130,30 +160,69 @@ export default function LandingPage({ onLaunchApp }) {
         />
       </div>
 
-      {/* Top Glass Navbar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#040612]/70 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img
-              src="/vellox-logo.png"
-              alt="velloX"
-              className="w-9 h-9 rounded-full object-cover ring-2 ring-cyan-400/50 shadow-lg shadow-cyan-500/20"
-            />
-            <span className="font-display font-extrabold text-xl tracking-tight">
-              <span className="text-[#3b82f6]">v</span>
-              <span className="text-[#ef4444]">e</span>
-              <span className="text-[#f59e0b]">l</span>
-              <span className="text-[#2563eb]">l</span>
-              <span className="text-[#10b981]">o</span>
-              <span className="text-[#ea580c]">X</span>
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
-              <Sparkles className="w-3 h-3 text-cyan-400" />
-              AI Search Platform
-            </span>
+      {/* Top Glass Navbar with Centered Gen-Z Kinetic velloX Brand */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#040612]/75 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 grid grid-cols-3 items-center">
+          {/* Left Spacer (keeps velloX dead-center) */}
+          <div />
+
+          {/* Center Gen-Z Kinetic Interactive velloX Brand */}
+          <div className="flex justify-center">
+            <button
+              type="button"
+              key={brandPopKey}
+              onClick={handleBrandClick}
+              onMouseMove={handleBrandMouseMove}
+              onMouseLeave={handleBrandMouseLeave}
+              style={{
+                transform: `translate3d(${brandMagnet.x}px, ${brandMagnet.y}px, 0) rotate(${brandMagnet.rot}deg)`,
+                transition:
+                  brandMagnet.x === 0 && brandMagnet.y === 0
+                    ? 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                    : 'transform 0.08s ease-out',
+              }}
+              className={`group relative inline-flex items-center gap-3.5 px-5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/45 shadow-[0_0_30px_rgba(99,102,241,0.18)] hover:shadow-[0_0_45px_rgba(34,211,238,0.35)] cursor-pointer select-none ${
+                brandPopKey > 0 ? 'genz-click-pop' : ''
+              }`}
+              title="velloX"
+            >
+              {/* Spinning Neon Holographic Ring Behind Emblem */}
+              <div className="relative flex-shrink-0">
+                <div
+                  className="genz-halo-spin absolute -inset-1 rounded-full opacity-85 group-hover:opacity-100 blur-[2px]"
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, #38bdf8, #a855f7, #fb7185, #facc15, #34d399, #38bdf8)',
+                  }}
+                />
+                <img
+                  src="/vellox-logo.png"
+                  alt="velloX"
+                  className="relative w-11 h-11 rounded-full object-cover ring-2 ring-[#040612] group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+
+              {/* Per-Letter Bouncing Neon Gen-Z Wordmark */}
+              <span className="font-display font-black text-3xl sm:text-4xl tracking-tight leading-none flex items-baseline">
+                {VELLOX_LETTERS.map((item, idx) => (
+                  <span
+                    key={`${item.ch}-${idx}`}
+                    className={`genz-letter ${item.big ? 'text-[1.12em] ml-[1px]' : ''}`}
+                    style={{
+                      color: item.color,
+                      animationDelay: item.delay,
+                      textShadow: `0 0 18px ${item.glow}`,
+                    }}
+                  >
+                    {item.ch}
+                  </span>
+                ))}
+              </span>
+            </button>
           </div>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm text-slate-300">
+          {/* Right Navigation Links */}
+          <nav className="hidden md:flex items-center justify-end gap-7 text-sm text-slate-300">
             <a href="#features" className="hover:text-white transition-colors">
               Features
             </a>
