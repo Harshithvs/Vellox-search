@@ -1007,4 +1007,118 @@
   animation: trust-ripple-click 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Smart Guardrail Filter Live Laser Screening Gate Animations */
+@keyframes guardrail-shield-scan {
+  0%, 100% {
+    top: 18%;
+    opacity: 0.35;
+  }
+  50% {
+    top: 76%;
+    opacity: 1;
+  }
+}
+
+@keyframes guardrail-gate-scan {
+  0%, 100% {
+    top: 12%;
+  }
+  50% {
+    top: 80%;
+  }
+}
+
+@keyframes guardrail-safe-pass {
+  0% {
+    left: 6%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.7);
+    background-color: #67e8f9;
+    box-shadow: 0 0 6px #67e8f9;
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    left: 50%;
+    opacity: 1;
+    transform: translateY(-50%) scale(1.35);
+    background-color: #34d399;
+    box-shadow: 0 0 12px #34d399;
+  }
+  86% {
+    left: 88%;
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    background-color: #6ee7b7;
+    box-shadow: 0 0 8px #6ee7b7;
+  }
+  100% {
+    left: 95%;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.6);
+  }
+}
+
+@keyframes guardrail-threat-block {
+  0% {
+    left: 6%;
+    top: 70%;
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  18% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  45% {
+    left: 44%;
+    top: 56%;
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  64% {
+    left: 32%;
+    top: 22%;
+    opacity: 0.7;
+    transform: scale(0.8);
+  }
+  82%, 100% {
+    left: 24%;
+    top: 10%;
+    opacity: 0;
+    transform: scale(0.25);
+  }
+}
+
+.guardrail-shield-scan {
+  animation: guardrail-shield-scan 2.2s ease-in-out infinite;
+}
+
+.guardrail-gate-scan {
+  animation: guardrail-gate-scan 1.7s ease-in-out infinite;
+}
+
+.guardrail-safe-pass {
+  animation: guardrail-safe-pass 2.4s linear infinite;
+}
+
+.guardrail-threat-block {
+  animation: guardrail-threat-block 2.8s ease-out infinite;
+}
+
+.group:hover .guardrail-safe-pass {
+  animation-duration: 1.35s;
+}
+
+.group:hover .guardrail-threat-block {
+  animation-duration: 1.6s;
+}
+
+.group:hover .guardrail-gate-scan {
+  animation-duration: 0.9s;
+}
+
+
 

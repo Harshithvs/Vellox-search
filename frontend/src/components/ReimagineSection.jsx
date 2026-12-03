@@ -51,6 +51,12 @@ const GOOGLE_STATES = [
   { badge: '100% Google', status: '✓ Direct TLS' },
 ];
 
+const GUARDRAIL_STATES = [
+  '✓ Safe Content Verified',
+  '✓ 100% Kid-Safe Active',
+  '✓ Live Guardrail Locked',
+];
+
 const SHIELD_STATES = [
   { badge: '0% Risk', subtitle: 'No shady popups, downloads, or data corruption — ever' },
   { badge: '✓ 0 Threats', subtitle: 'Clean browser-only search — zero malware risk' },
@@ -61,6 +67,7 @@ export default function ReimagineSection({ onLaunchApp }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [routerClicks, setRouterClicks] = useState(0);
   const [trieClicks, setTrieClicks] = useState(0);
+  const [guardrailClicks, setGuardrailClicks] = useState(0);
   const [googleClicks, setGoogleClicks] = useState(0);
   const [shieldClicks, setShieldClicks] = useState(0);
 
@@ -71,6 +78,7 @@ export default function ReimagineSection({ onLaunchApp }) {
   const current = REIMAGINE_TABS[activeIdx];
   const routerState = ROUTER_STATES[routerClicks % ROUTER_STATES.length];
   const trieState = TRIE_STATES[trieClicks % TRIE_STATES.length];
+  const guardrailStatus = GUARDRAIL_STATES[guardrailClicks % GUARDRAIL_STATES.length];
   const googleState = GOOGLE_STATES[googleClicks % GOOGLE_STATES.length];
   const shieldState = SHIELD_STATES[shieldClicks % SHIELD_STATES.length];
 
@@ -598,29 +606,42 @@ export default function ReimagineSection({ onLaunchApp }) {
                 {current.id === 'kids' && (
                   <div className="my-auto space-y-4">
                     <div className="grid sm:grid-cols-2 gap-4">
-                      {/* Left Visual Card: Animated Cyber Shield Radar Guardrail Filter */}
-                      <div className="relative rounded-2xl bg-gradient-to-br from-[#06362e] via-[#072026] to-[#050c16] border border-emerald-400/35 p-5 flex flex-col justify-between gap-4 overflow-hidden shadow-[inset_0_0_40px_rgba(16,185,129,0.12)]">
+                      {/* Left Visual Card: Interactive Live Laser Guardrail Filter */}
+                      <button
+                        type="button"
+                        onClick={() => setGuardrailClicks((c) => c + 1)}
+                        className="group relative w-full text-left rounded-2xl bg-gradient-to-br from-[#06362e] via-[#072026] to-[#050c16] border border-emerald-400/35 hover:border-emerald-300/75 p-5 flex flex-col justify-between gap-4 overflow-hidden shadow-[inset_0_0_40px_rgba(16,185,129,0.14)] hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(16,185,129,0.24)] active:scale-[0.985] transition-all duration-300 cursor-pointer"
+                      >
                         {/* Ambient Emerald & Cyan Shield Auras */}
-                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-emerald-400/15 blur-3xl" />
-                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-cyan-400/15 blur-3xl" />
+                        <div className="pointer-events-none absolute -top-10 -left-8 w-36 h-36 rounded-full bg-emerald-400/18 blur-3xl group-hover:bg-emerald-400/28 transition-colors" />
+                        <div className="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-cyan-400/18 blur-3xl group-hover:bg-cyan-400/28 transition-colors" />
+
+                        {/* Interactive Click Guardrail Pulse */}
+                        {guardrailClicks > 0 && (
+                          <span
+                            key={guardrailClicks}
+                            className="trust-ripple-click pointer-events-none absolute top-8 left-8 w-11 h-11 rounded-full border-2 border-emerald-300/85"
+                          />
+                        )}
 
                         {/* Subtle Floating Protection Particles */}
                         <span
-                          className="bedtime-star pointer-events-none absolute top-5 right-24 w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7]"
+                          className="bedtime-star pointer-events-none absolute top-4 right-10 w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7]"
                           style={{ animationDelay: '0.2s' }}
                         />
                         <span
-                          className="bedtime-star pointer-events-none absolute top-14 right-10 w-1 h-1 rounded-full bg-cyan-300 shadow-[0_0_6px_#67e8f9]"
+                          className="bedtime-star pointer-events-none absolute bottom-16 left-24 w-1 h-1 rounded-full bg-cyan-300 shadow-[0_0_6px_#67e8f9]"
                           style={{ animationDelay: '1.1s' }}
                         />
                         <span
-                          className="bedtime-star pointer-events-none absolute bottom-16 left-24 w-1 h-1 rounded-full bg-teal-200 shadow-[0_0_6px_#99f6e4]"
+                          className="bedtime-star pointer-events-none absolute bottom-14 right-8 w-1 h-1 rounded-full bg-teal-200 shadow-[0_0_6px_#99f6e4]"
                           style={{ animationDelay: '1.7s' }}
                         />
 
-                        <div className="relative z-10 flex items-center justify-between">
+                        {/* Top Row: Animated Scanning Shield Emblem + Live Real-Time Laser Guardrail Chamber */}
+                        <div className="relative z-10 flex items-center gap-3">
                           {/* Animated Sonar Radar + Orbiting Cyber Shield Emblem */}
-                          <div className="relative w-12 h-12 flex items-center justify-center">
+                          <div className="relative w-12 h-12 flex items-center justify-center flex-shrink-0">
                             <span className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-emerald-400/50" />
                             <span
                               className="guardrail-sonar pointer-events-none absolute inset-0 rounded-full border border-cyan-300/40"
@@ -635,15 +656,18 @@ export default function ReimagineSection({ onLaunchApp }) {
                                 cx="30"
                                 cy="30"
                                 r="27"
-                                stroke="rgba(52, 211, 153, 0.45)"
+                                stroke="rgba(52, 211, 153, 0.5)"
                                 strokeWidth="1.2"
                                 strokeDasharray="5 6"
                               />
+                              <circle cx="30" cy="3" r="2" fill="#6ee7b7" />
+                              <circle cx="30" cy="57" r="1.8" fill="#22d3ee" />
                             </svg>
 
-                            <div className="relative w-12 h-12 rounded-2xl bg-emerald-950/80 border border-emerald-300/40 flex items-center justify-center shadow-[0_0_24px_rgba(16,185,129,0.3)]">
+                            <div className="relative w-12 h-12 rounded-2xl bg-emerald-950/85 border border-emerald-300/40 flex items-center justify-center overflow-hidden shadow-[0_0_24px_rgba(16,185,129,0.32)] group-hover:scale-110 transition-transform duration-300">
+                              <span className="guardrail-shield-scan pointer-events-none absolute inset-x-1.5 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-200 to-transparent shadow-[0_0_8px_#6ee7b7]" />
                               <svg
-                                className="w-6 h-6 drop-shadow-[0_0_10px_rgba(52,211,153,0.75)]"
+                                className="card-float w-6 h-6 drop-shadow-[0_0_10px_rgba(52,211,153,0.8)]"
                                 viewBox="0 0 28 28"
                                 fill="none"
                               >
@@ -657,7 +681,7 @@ export default function ReimagineSection({ onLaunchApp }) {
                                 <path
                                   d="M14 2.5L4.5 6.5v6.8c0 6.1 4.05 11.78 9.5 13.2 5.45-1.42 9.5-7.1 9.5-13.2V6.5L14 2.5Z"
                                   fill="url(#shieldGrad)"
-                                  fillOpacity="0.22"
+                                  fillOpacity="0.24"
                                   stroke="url(#shieldGrad)"
                                   strokeWidth="1.8"
                                 />
@@ -672,14 +696,51 @@ export default function ReimagineSection({ onLaunchApp }) {
                             </div>
                           </div>
 
-                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-300/35 inline-flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
-                            G / TV-Y7
-                          </span>
+                          {/* Live Laser Screening Pipeline (Safe Queries Pass Through • Threats Deflect at Barrier) */}
+                          <div className="relative flex-1 min-w-0 h-11 rounded-xl bg-black/40 border border-emerald-400/25 overflow-hidden shadow-[inset_0_0_18px_rgba(16,185,129,0.12)]">
+                            {/* Upper & Lower Luminous Guardrail Tracks */}
+                            <div className="pointer-events-none absolute inset-x-2 top-2 h-[1px] bg-gradient-to-r from-cyan-400/15 via-emerald-300/45 to-emerald-400/20" />
+                            <div className="pointer-events-none absolute inset-x-2 bottom-2 h-[1px] bg-gradient-to-r from-cyan-400/15 via-emerald-300/45 to-emerald-400/20" />
+
+                            {/* Vertical Center Laser Guardrail Barrier + Traveling Scanner Bead */}
+                            <div className="pointer-events-none absolute left-1/2 top-1.5 bottom-1.5 -translate-x-1/2 w-[2px] bg-gradient-to-b from-transparent via-emerald-300 to-transparent shadow-[0_0_12px_#34d399]" />
+                            <span className="guardrail-gate-scan pointer-events-none absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-emerald-200 shadow-[0_0_10px_#6ee7b7]" />
+
+                            {/* Clean Safe Queries Streaming Straight Through */}
+                            <span
+                              className="guardrail-safe-pass pointer-events-none absolute top-1/2 w-2 h-2 rounded-full"
+                              style={{ animationDelay: '0s' }}
+                            />
+                            <span
+                              className="guardrail-safe-pass pointer-events-none absolute top-1/2 w-1.5 h-1.5 rounded-full"
+                              style={{ animationDelay: '0.8s' }}
+                            />
+                            <span
+                              className="guardrail-safe-pass pointer-events-none absolute top-1/2 w-2 h-2 rounded-full"
+                              style={{ animationDelay: '1.6s' }}
+                            />
+
+                            {/* Unsafe / Noisy Particles Deflected & Blocked at Laser Barrier */}
+                            <span
+                              className="guardrail-threat-block pointer-events-none absolute w-1.5 h-1.5 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]"
+                              style={{ animationDelay: '0.35s' }}
+                            />
+                            <span
+                              className="guardrail-threat-block pointer-events-none absolute w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"
+                              style={{ animationDelay: '1.75s' }}
+                            />
+
+                            {/* Right-Side Clean Output Beacon */}
+                            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-emerald-300 drop-shadow-[0_0_6px_rgba(52,211,153,0.9)]">
+                              ✓
+                            </span>
+                          </div>
                         </div>
 
                         <div className="relative z-10">
-                          <div className="text-sm font-bold text-white">Smart Guardrail Filter</div>
+                          <div className="text-sm font-bold text-white group-hover:text-emerald-100 transition-colors">
+                            Smart Guardrail Filter
+                          </div>
                           <div className="text-[11px] text-emerald-200/70 mt-0.5">
                             Real-time safe query screening
                           </div>
@@ -689,10 +750,10 @@ export default function ReimagineSection({ onLaunchApp }) {
                         <div className="relative z-10 overflow-hidden rounded-xl bg-emerald-500/15 border border-emerald-400/35 py-1.5 px-3 text-center">
                           <div className="guardrail-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-emerald-300/25 to-transparent" />
                           <span className="relative text-[10px] font-mono font-semibold text-emerald-200">
-                            ✓ Safe Content Verified
+                            {guardrailStatus}
                           </span>
                         </div>
-                      </div>
+                      </button>
 
                       {/* Right Visual Card: Dreamy Animated Moon & Starry Sky Bedtime Lock */}
                       <div className="relative rounded-2xl bg-gradient-to-br from-[#231048] via-[#130b2e] to-[#070818] border border-purple-400/35 p-5 flex flex-col justify-between gap-4 overflow-hidden shadow-[inset_0_0_40px_rgba(168,85,247,0.12)]">
