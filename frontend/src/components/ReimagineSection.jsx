@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Search,
   Mic,
   Camera,
   Zap,
@@ -166,18 +165,6 @@ export default function ReimagineSection({ onLaunchApp }) {
                 {/* SCENE 1: 512-D Intent & Trie Visual */}
                 {current.id === 'router' && (
                   <div className="my-auto space-y-4">
-                    <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/[0.05] border border-cyan-400/35 shadow-lg">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Search className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                        <span className="text-sm font-medium text-white truncate">
-                          python fastapi search
-                        </span>
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-mono font-semibold flex-shrink-0">
-                        1.2 ms
-                      </span>
-                    </div>
-
                     <div className="grid sm:grid-cols-2 gap-3.5">
                       {/* Left Card: Interactive 512-D Neural Vector Constellation */}
                       <button
