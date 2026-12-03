@@ -360,11 +360,6 @@ export default function ReimagineSection({ onLaunchApp }) {
                             No shady popups, downloads, or data corruption — ever
                           </div>
                         </div>
-
-                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/25 text-[10px] font-mono text-emerald-200">
-                          <Sparkles className="w-3 h-3 text-emerald-300 flex-shrink-0" />
-                          <span>100% Clean &amp; Browser-Safe</span>
-                        </div>
                       </div>
                     </div>
                   </div>
